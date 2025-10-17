@@ -1,9 +1,10 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
+
 app = Flask(__name__)
 
 @app.route('/')
-def hello_world():
-    return 'Hello World!'
+def quiz():
+    return render_template('quiz.html')
 
 @app.route('/api/getrandomcocktail')
 def api_getrandomcocktail():
