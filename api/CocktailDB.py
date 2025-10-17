@@ -8,3 +8,6 @@ class CocktailDB:
     def getrandomcocktail(self) -> dict:
         result = requests.get(self.url_api+"random.php")
         return result.json()
+
+    def getimagefromjson(self, cocktail_json: dict) -> str:
+        return cocktail_json["drinks"][0]["strDrinkThumb"]
