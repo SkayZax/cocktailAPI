@@ -1,6 +1,10 @@
-# 🧩 Le Projet
+# 🧩 Le Projet - CockTail
 
-**Last edited by :** *El Hani Dino – 1 week ago*
+## L'équipe
+- Loïck Davi - Chef de projet / Scrum Master
+- Hugo Cossart
+- Mathis Poirier
+- Luka Blanchard
 
 ---
 
@@ -20,12 +24,16 @@
 La première séance servira en grande partie à organiser l’équipe :
 
 - Qui fait quoi ?  
+    Chacun peut être amené à travailler sur les différentes features. 
+    Ceci permettra d'avancer plus vite dans le projet en s'entraîdant.
 - Quel **workflow** utilisez-vous ?  
+    Features Branch Workflow
 - Quelle **gueule** doivent avoir vos commits ?  
-- **Définition du Product Backlog**  
+    Description des modification de manière claire, peut-être détaillé.
+- **Définition du Product Backlog**
+    Chaque semaine / cours, nous fesons un point sur les différentes avancées et les prochains objectifs de dév.
 - Assurez-vous que tout le monde a un **environnement de travail fonctionnel**  
-- **Définition du Sprint Backlog** (si vous avez le temps)
-
+    Fait.
 ---
 
 ## 💡 Base du projet
@@ -90,22 +98,22 @@ Une fois la base solide, ajoutez des fonctionnalités pour **améliorer le site*
 - **Page d’accueil :** Une page racine avec un menu présentant le site et donnant accès aux autres pages  
 - **Cocktail multiple :** Possibilité d’avoir plusieurs listes d’ingrédients à deviner  
 - **Mode de difficultés :** Choix de la difficulté (facile : image, nom, catégorie / dur : moins d’infos)  
-- **Style :** Ajouter du style avec un framework CSS de votre choix  
-- **Style ++ :** Une fois la feature "Style" faite, ajoutez animations et effets visuels  
-- **Mode nuit/jour :** Pour préserver la rétine du prof à 3h du matin 🌙  
+- ### !ABSOLUMENT! **Style :** Ajouter du style avec un framework CSS de votre choix  
+- ### !ABSOLUMENT! **Style ++ :** Une fois la feature "Style" faite, ajoutez animations et effets visuels  
+- ### !ABSOLUMENT! **Mode nuit/jour :** Pour préserver la rétine du prof à 3h du matin 🌙  
 - **Tableau des scores :** Consultable directement depuis le site  
 - **Log in / Inscription :** Système de comptes pour garder les scores  
-- **Timer :** Pour éviter la triche ⏱️  
+- ### !ABSOLUMENT! **Timer :** Pour éviter la triche ⏱️  
 - **Thèmes :** Ex. thème “voitures” avec des objets liés  
 - **Recette :** Afficher la recette avec des trous qui se remplissent quand on trouve les bons ingrédients  
 - **Choix de pseudo stylé :** Comme dans les jeux d’arcade (3 lettres qui défilent haut/bas 🎮)  
 - **Sonarqube :** Intégrer Sonarqube et justifier d’une bonne note  
 - **Pylint :** Ajouter Pylint et justifier d’une bonne note également  
-- **Traduction :** Bouton FR/EN pour traduire le site  
+- ### !ABSOLUMENT! **Traduction :** Bouton FR/EN pour traduire le site  
 - **Mode multi :** Jouer à plusieurs  
-- **Amener une bouteille d’eau au prof :** Parler 4h30, ça donne soif 💧🙏  
+- ### !ABSOLUMENT! **Amener une bouteille d’eau au prof :** Parler 4h30, ça donne soif 💧🙏  
 - **Bruitages :** Ajouter des sons sur certaines actions  
-- **Message de prévention :** Inciter à la responsabilité en cas de consommation  
+- ### !ABSOLUMENT! **Message de prévention :** Inciter à la responsabilité en cas de consommation  
 - **Mode sans alcool :** Cocktails sans alcool uniquement  
 
 ---
