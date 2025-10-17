@@ -1,93 +1,113 @@
-# Projet-MSI-Alcool-Cock_Tail
+# 🧩 Le Projet
 
+**Last edited by :** *El Hani Dino – 1 week ago*
 
+---
 
-## Getting started
+## 🏁 Avant de commencer
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- Regroupez-vous en groupe de **3 ou 4**  
+- Choisissez un **nom d’équipe** *(soyez original, histoire d’éviter les doublons)*  
+- Choisissez vos **rôles** *(autrement dit, qui est le Scrum Master ?)*  
+- Le **Scrum Master** créera le **projet Flask** et invitera sur **GitLab** :
+  - Son équipe
+  - Et **El Hani Dino** (le prof – *le mec au tableau là 😄*)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## ⚙️ Mise en place du projet agile
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+La première séance servira en grande partie à organiser l’équipe :
 
-```
-cd existing_repo
-git remote add origin https://gitlab.univ-artois.fr/loick_davi/projet-msi-alcool-cock_tail.git
-git branch -M main
-git push -uf origin main
-```
+- Qui fait quoi ?  
+- Quel **workflow** utilisez-vous ?  
+- Quelle **gueule** doivent avoir vos commits ?  
+- **Définition du Product Backlog**  
+- Assurez-vous que tout le monde a un **environnement de travail fonctionnel**  
+- **Définition du Sprint Backlog** (si vous avez le temps)
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.univ-artois.fr/loick_davi/projet-msi-alcool-cock_tail/-/settings/integrations)
+## 💡 Base du projet
 
-## Collaborate with your team
+Lorsqu’un joueur commence sa partie :
+1. Un **cocktail aléatoire** sera affiché.
+2. L’utilisateur pourra **proposer des ingrédients**.
+3. À chaque tentative, on lui indiquera :
+   - ✅ *Vrai*
+   - ❌ *Faux*  
+   jusqu’à la bonne réponse.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Une fois terminé, on lui demandera :
+- Son **nom**
+- Et on enregistrera dans la base de données :
+  - Son nom
+  - Son score
+  - L’objet à deviner
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+## ❓ Comment on fait ?
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Je vous fournis une API listant **des dizaines de cocktails différents !**  
+👉 [thecocktaildb.com](https://www.thecocktaildb.com)
 
-***
+Explorez l’API pour comprendre :
+- Comment elle fonctionne  
+- Quelles informations elle renvoie  
 
-# Editing this README
+Pour le reste, vous avez globalement tout ce qu’il vous faut dans les **TPs précédents**.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+---
 
-## Suggestions for a good README
+## 🌟 Les features supplémentaires
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Une fois la base solide, ajoutez des fonctionnalités pour **améliorer le site**.
 
-## Name
-Choose a self-explaining name for your project.
+🧠 Le choix et l’ordre des fonctionnalités sont **libres**, mais :
+- Restez **cohérents et logiques**
+- **Lisez toutes** les features avant de choisir
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+---
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### ⚠️ À noter
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- La liste des features **n’est pas exhaustive** ni classée par difficulté  
+- Vous **n’avez pas besoin** de toutes les faire pour avoir une bonne note  
+- Je préfère **la qualité à la quantité**  
+- Certaines issues sont **trop dures ou trop longues**, évitez-les  
+- C’est un **cours de Flask**, donc utilisez :
+  - Des **modules Flask**
+  - Des **librairies Python**
+  - D’autres **frameworks** dès que possible  
+- Tout faire "en brut" n’est **pas une bonne idée** et sera **mal vu**
+- Et oui, il y a des fautes de grammaire... mais on est en info, pas en lettres 😅
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## 🧱 Liste des features possibles
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- **Page d’accueil :** Une page racine avec un menu présentant le site et donnant accès aux autres pages  
+- **Cocktail multiple :** Possibilité d’avoir plusieurs listes d’ingrédients à deviner  
+- **Mode de difficultés :** Choix de la difficulté (facile : image, nom, catégorie / dur : moins d’infos)  
+- **Style :** Ajouter du style avec un framework CSS de votre choix  
+- **Style ++ :** Une fois la feature "Style" faite, ajoutez animations et effets visuels  
+- **Mode nuit/jour :** Pour préserver la rétine du prof à 3h du matin 🌙  
+- **Tableau des scores :** Consultable directement depuis le site  
+- **Log in / Inscription :** Système de comptes pour garder les scores  
+- **Timer :** Pour éviter la triche ⏱️  
+- **Thèmes :** Ex. thème “voitures” avec des objets liés  
+- **Recette :** Afficher la recette avec des trous qui se remplissent quand on trouve les bons ingrédients  
+- **Choix de pseudo stylé :** Comme dans les jeux d’arcade (3 lettres qui défilent haut/bas 🎮)  
+- **Sonarqube :** Intégrer Sonarqube et justifier d’une bonne note  
+- **Pylint :** Ajouter Pylint et justifier d’une bonne note également  
+- **Traduction :** Bouton FR/EN pour traduire le site  
+- **Mode multi :** Jouer à plusieurs  
+- **Amener une bouteille d’eau au prof :** Parler 4h30, ça donne soif 💧🙏  
+- **Bruitages :** Ajouter des sons sur certaines actions  
+- **Message de prévention :** Inciter à la responsabilité en cas de consommation  
+- **Mode sans alcool :** Cocktails sans alcool uniquement  
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+💭 *Je suis à court d’idées, à vous d’en proposer d’autres si vous avez déjà tout fait ou une idée de génie...*
