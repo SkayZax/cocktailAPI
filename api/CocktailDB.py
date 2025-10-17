@@ -11,3 +11,6 @@ class CocktailDB:
 
     def getimagefromjson(self, cocktail_json: dict) -> str:
         return cocktail_json["drinks"][0]["strDrinkThumb"]
+
+    def getnomfromjson(self,cocktail_json:dict)-> str:
+        return cocktail_json["Drinks"][0]["strDrink"]
