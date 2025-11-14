@@ -1,16 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
 
+<!DOCTYPE html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-    <title>Title</title>
-        <div id="image_cocktail">
-            <img src="{{ image_url }}" alt="Cocktail">
-        </div>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocktail Quiz</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <style>
+        :root {
+            --bg: #282828;
+            --bg1: #3c3836;
+            --bg2: #504945;
+            --fg: #ebdbb2;
+            --red: #fb4934;
+            --green: #b8bb26;
+            --yellow: #fabd2f;
+            --blue: #83a598;
+            --purple: #d3869b;
+            --aqua: #8ec07c;
+            --orange: #fe8019;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%);
+            color: var(--fg);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Header simple */
+        .header {
+            background-color: var(--bg1);
+            border-bottom: 2px solid var(--bg2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--fg);
+        }
+
+        .main-content {
+            padding: 2rem 1rem;
+        }
+
+        .box {
+            background-color: var(--bg1);
+            border: 2px solid var(--bg2);
+            color: var(--fg);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+        }
+
+        .title, .subtitle {
+            color: var(--fg) !important;
+        }
+
+        .title.is-2 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+        }
+
+        .button {
+            transition: all 0.2s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .button.is-primary {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%);
+            border: none;
+        }
+
+        .button.is-primary:hover {
+            background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
+        }
+
+        .button.is-link {
+            background: transparent;
+            border: 2px solid var(--aqua);
+            color: var(--aqua);
+        }
+
+        .button.is-link:hover {
+            background-color: var(--aqua);
+            color: var(--bg);
+        }
+    </style>
 </head>
 <body>
+    <!-- Header avec bouton Sign Up -->
+    <div class="header">
+        <div class="header-title">🍹 COCKTAIL QUIZ</div>
+        <a class="button is-link" href="./signup.html">
+            Sign Up
+        </a>
+    </div>
 
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div id="image_cocktail">
+            <img src="{{ image_url }}" alt="Cocktail">
+        </div>
+
+        </div>
+    </div>
 </body>
 </html>
