@@ -9,6 +9,7 @@ class DB:
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS game(
             id TEXT PRIMARY KEY,
-            idDrink INT NOT NULL,)
+            idDrink INT NOT NULL,
+            created TIMESTAMP NOT NULL,)
         """)
         db_conn.commit()
