@@ -2,9 +2,6 @@ from modules.db import DB
 from uuid import uuid4
 from api.CocktailAPI import CocktailAPI
 
-# Base de données
-db_conn = DB()
-
 # API
 cocktail_api = CocktailAPI()
 
@@ -13,23 +10,31 @@ class Game:
         pass
 
     def info(self, game_id) -> dict | None:
+        # BD
+        bd = DB()
         """Récupère les informations sur la partie en cours"""
-        if db_conn.game_id_exist(game_id):
-            return db_conn.game_info(game_id)
+        if bd.game_id_exist(game_id):
+            info = bd.game_info(game_id)
+            if info['started']!=0:
+                return info
         return None
 
     def start(self, game_id) -> bool:
+        # BD
+        bd = DB()
         """Lance une partie"""
-        if db_conn.game_id_exist(game_id):
-            if db_conn.game_start(game_id):
+        if bd.game_id_exist(game_id):
+            if bd.game_start(game_id):
                 return True
         return False
 
     def create(self) -> dict:
+        # BD
+        bd = DB()
         """Création d'une partie"""
         # Création d'un uid
         uid = str(uuid4())
-        while db_conn.game_id_exist(uid) is True:
+        while bd.game_id_exist(uid) is True:
             uid = str(uuid4())
 
         # Récupération cocktail au hasard
@@ -42,7 +47,7 @@ class Game:
         liste_ingredients = cocktail_api.getingredientsfromjson(cocktail_json)
 
         # Insertion en BD
-        db_conn.add_game(
+        bd.add_game(
             game_id=uid,
             id_drink=id_cocktail,
             image_url=image_cocktail,

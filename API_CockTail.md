@@ -36,7 +36,7 @@ Aucune réponse.
 
 ### Récupérer les informations d'une partie depuis un gameID
 
-**URL :** `/api/game/get/info`  
+**URL :** `/api/game/info`  
 **Méthode :** `GET`  
 **Description :** Récupère les informations concernant la partie avec le gameID. Il faut lancer la partie avant.
 

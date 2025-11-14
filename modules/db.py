@@ -1,60 +1,73 @@
 import sqlite3
 from datetime import datetime
 import json
+from flask import g
 
 # Connexion à la base de données
-db_conn = sqlite3.connect('bdd.sql')
+DATABASE = 'bdd.sql'
+def get_db():
+    if 'db' not in g:
+        g.db = sqlite3.connect(DATABASE)
+        g.db.row_factory = sqlite3.Row
+    return g.db
+
+def close_db(e=None):
+    db = g.pop('db', None)
+    if db is not None:
+        db.close()
 
 class DB:
     def __init__(self):
-        cursor = db_conn.cursor()
+        db = get_db()
+        cursor = db.cursor()
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS game(
-            id TEXT PRIMARY KEY,
-            idDrink INT NOT NULL,
-            imageUrl TEXT NOT NULL,
-            nomCocktail TEXT NOT NULL,
-            listeIngredients TEXT NOT NULL,
-            created TIMESTAMP NOT NULL,
-            started TIMESTAMP DEFAULT 0)
+                id TEXT PRIMARY KEY,
+                idDrink INT NOT NULL,
+                imageUrl TEXT NOT NULL,
+                nomCocktail TEXT NOT NULL,
+                listeIngredients TEXT NOT NULL,
+                created TIMESTAMP NOT NULL,
+                started TIMESTAMP DEFAULT 0
+            )
         """)
-        db_conn.commit()
+        db.commit()
 
     def game_id_exist(self, game_id: str) -> bool:
-        cursor = db_conn.cursor()
+        cursor = get_db().cursor()
         cursor.execute("SELECT 1 FROM game WHERE id = ?", (game_id,))
         return cursor.fetchone() is not None
 
     def game_start(self, game_id: str) -> bool:
-        cursor = db_conn.cursor()
+        cursor = get_db().cursor()
         cursor.execute(
             "UPDATE game SET started = ? WHERE id = ?",
             (datetime.now(), game_id)
         )
-        db_conn.commit()
+        get_db().commit()
         return True
 
     def game_info(self, game_id: str) -> dict | None:
-        cursor = db_conn.cursor()
+        cursor = get_db().cursor()
         cursor.execute(
-            "SELECT id, idDrink, imageUrl, nomCocktail, created, started FROM game WHERE id = ?",
+            "SELECT id, idDrink, imageUrl, created, started FROM game WHERE id = ?",
             (game_id,)
         )
         result = cursor.fetchone()
-        id_, idDrink, imageUrl, nomCocktail, created, started = result
+        if result is None:
+            return None
         return {
-            "id": id_,
-            "imageUrl": imageUrl,
-            "created": created,
-            "started": started
+            "id": result["id"],
+            "imageUrl": result["imageUrl"],
+            "created": result["created"],
+            "started": result["started"]
         }
 
     def add_game(self, game_id: str, id_drink: int, image_url: str, nom_cocktail: str, liste_ingredients: list):
-        cursor = db_conn.cursor()
-        # Conversion de liste d'ingrédients
+        cursor = get_db().cursor()
         liste_ingredients_json = json.dumps(liste_ingredients)
         cursor.execute(
             "INSERT INTO game (id, idDrink, imageUrl, nomCocktail, listeIngredients, created) VALUES (?, ?, ?, ?, ?, ?)",
             (game_id, id_drink, image_url, nom_cocktail, liste_ingredients_json, datetime.now())
         )
-        db_conn.commit()
+        get_db().commit()
