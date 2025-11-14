@@ -24,6 +24,28 @@
             background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%);
             color: var(--fg);
             min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Header simple */
+        .header {
+            background-color: var(--bg1);
+            border-bottom: 2px solid var(--bg2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--fg);
+        }
+
+        .main-content {
             padding: 2rem 1rem;
         }
 
@@ -56,6 +78,7 @@
 
         .button:hover {
             filter: brightness(1.1);
+            transform: translateY(-2px);
         }
 
         .button.is-primary {
@@ -67,148 +90,49 @@
             background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
         }
 
-        .button.is-success {
-            background-color: var(--green);
-            border-color: var(--green);
+        .button.is-link {
+            background: transparent;
+            border: 2px solid var(--aqua);
+            color: var(--aqua);
         }
 
-        .button.is-danger {
-            background-color: var(--red);
-            border-color: var(--red);
-        }
-
-        .button.is-warning {
-            background-color: var(--yellow);
-            border-color: var(--yellow);
+        .button.is-link:hover {
+            background-color: var(--aqua);
             color: var(--bg);
-        }
-
-        .input {
-            background-color: var(--bg2);
-            border: 2px solid var(--bg2);
-            color: var(--fg);
-            transition: all 0.3s ease;
-        }
-
-        .input:focus {
-            border-color: var(--blue);
-            box-shadow: 0 0 0 0.125em rgba(131, 165, 152, 0.25);
-        }
-
-        .tag {
-            transition: transform 0.2s ease;
-            font-weight: 600;
-        }
-
-        .tag:hover {
-            transform: scale(1.1);
-        }
-
-        .tag.is-success {
-            background-color: var(--green);
-            color: var(--bg);
-        }
-
-        .tag.is-danger {
-            background-color: var(--red);
-            color: var(--fg);
-        }
-
-        .notification {
-            border-radius: 8px;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        .notification.is-success {
-            background-color: var(--green);
-            color: var(--bg);
-        }
-
-        .notification.is-danger {
-            background-color: var(--red);
-            color: var(--fg);
-        }
-
-        .notification.is-info {
-            background-color: var(--blue);
-            color: var(--fg);
-        }
-
-        .notification.is-warning {
-            background-color: var(--yellow);
-            color: var(--bg);
-        }
-
-        .progress {
-            background-color: var(--bg2);
-            height: 1.5rem;
-            border-radius: 8px;
-        }
-
-        .progress::-webkit-progress-value {
-            background: linear-gradient(90deg, var(--aqua) 0%, var(--green) 100%);
-            border-radius: 8px;
-            transition: width 0.5s ease;
-        }
-
-        .progress::-moz-progress-bar {
-            background: linear-gradient(90deg, var(--aqua) 0%, var(--green) 100%);
-            border-radius: 8px;
-        }
-
-        img {
-            border: 3px solid var(--bg2);
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-            transition: transform 0.3s ease;
-        }
-
-        img:hover {
-            transform: scale(1.05);
-        }
-
-        .stats-box {
-            background-color: var(--bg2);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1 class="title is-2 has-text-centered">COCKTAIL QUIZ</h1>
-
-        <!-- Notifications -->
-        <div id="notifications" style="position: fixed; top: 20px; right: 20px; z-index: 1000; max-width: 400px;"></div>
-
-        <!-- Écran de départ -->
-        <div id="startScreen" class="box has-text-centered">
-            <h2 class="title is-3 mt-4">Bienvenue au Cocktail Quiz</h2>
-            <p class="subtitle mb-5">Devinez tous les ingrédients du cocktail mystère</p>
-            <div class="content">
-                <p><strong>Règles du jeu :</strong></p>
-                <p>Regardez l'image du cocktail<br>
-                Devinez tous ses ingrédients<br>
-                Utilisez des indices si besoin<br>
-                Trouvez-les tous pour gagner</p>
-            </div>
-            <button class="button is-primary is-large mt-4" onclick="window.location.href='/game'">
-                Commencer la partie
-            </button>
-        </div>
+    <!-- Header avec bouton Sign Up -->
+    <div class="header">
+        <div class="header-title">🍹 COCKTAIL QUIZ</div>
+        <a class="button is-link" href="./signup.html">
+            Sign Up
+        </a>
     </div>
 
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Notifications -->
+            <div id="notifications" style="position: fixed; top: 20px; right: 20px; z-index: 1000; max-width: 400px;"></div>
+
+            <!-- Écran de départ -->
+            <div id="startScreen" class="box has-text-centered">
+                <h2 class="title is-3 mt-4">Bienvenue au Cocktail Quiz</h2>
+                <p class="subtitle mb-5">Devinez tous les ingrédients du cocktail mystère</p>
+                <div class="content">
+                    <p><strong>Règles du jeu :</strong></p>
+                    <p>Regardez l'image du cocktail<br>
+                    Devinez tous ses ingrédients<br>
+                    Utilisez des indices si besoin<br>
+                    Trouvez-les tous pour gagner</p>
+                </div>
+                <button class="button is-primary is-large mt-4" onclick="window.location.href='/game'">
+                    Commencer la partie
+                </button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

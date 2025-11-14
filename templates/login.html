@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Cocktail Quiz</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <style>
+        :root {
+            --bg: #282828;
+            --bg1: #3c3836;
+            --bg2: #504945;
+            --fg: #ebdbb2;
+            --red: #fb4934;
+            --green: #b8bb26;
+            --yellow: #fabd2f;
+            --blue: #83a598;
+            --purple: #d3869b;
+            --aqua: #8ec07c;
+            --orange: #fe8019;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%);
+            color: var(--fg);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Header simple */
+        .header {
+            background-color: var(--bg1);
+            border-bottom: 2px solid var(--bg2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--fg);
+        }
+
+        .main-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            padding: 2rem 1rem;
+        }
+
+        .box {
+            background-color: var(--bg1);
+            border: 2px solid var(--bg2);
+            color: var(--fg);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+        }
+
+        .title, .subtitle {
+            color: var(--fg) !important;
+        }
+
+        .title.is-2 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .button {
+            transition: all 0.2s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .button.is-primary {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%);
+            border: none;
+            color: var(--fg);
+        }
+
+        .button.is-primary:hover {
+            background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
+        }
+
+        .button.is-link {
+            background: transparent;
+            border: 2px solid var(--aqua);
+            color: var(--aqua);
+        }
+
+        .button.is-link:hover {
+            background-color: var(--aqua);
+            color: var(--bg);
+        }
+
+        .input {
+            background-color: var(--bg2);
+            border: 2px solid var(--bg2);
+            color: var(--fg);
+            transition: all 0.3s ease;
+        }
+
+        .input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 0.125em rgba(131, 165, 152, 0.25);
+        }
+
+        .input::placeholder {
+            color: #928374;
+        }
+
+        .label {
+            color: var(--fg);
+            font-weight: 600;
+        }
+
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .help {
+            color: #928374;
+        }
+
+        .logo {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-link a {
+            color: var(--aqua);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: var(--blue);
+        }
+
+        .switch-auth {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--fg);
+        }
+
+        .switch-auth a {
+            color: var(--aqua);
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .switch-auth a:hover {
+            color: var(--blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header avec nom -->
+    <div class="header">
+        <div class="header-title">🍹 COCKTAIL QUIZ</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="auth-container">
+                <p class="subtitle has-text-centered mb-6">Connectez-vous pour sauvegarder vos scores</p>
+
+                <!-- FORMULAIRE DE CONNEXION -->
+                <form method="POST" action="/login">
+                    <div class="field">
+                        <label class="label">Email ou Nom d'utilisateur</label>
+                        <div class="control">
+                            <input class="input is-medium" type="text" name="username_or_email"
+                                   placeholder="votre@email.com ou pseudo" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Mot de passe</label>
+                        <div class="control">
+                            <input class="input is-medium" type="password" name="password"
+                                   placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="checkbox" style="color: var(--fg);">
+                            <input type="checkbox" name="remember_me">
+                            Se souvenir de moi
+                        </label>
+                    </div>
+
+                    <div class="field mt-5">
+                        <div class="control">
+                            <button type="submit" class="button is-primary is-fullwidth is-medium">
+                                Se connecter
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Lien vers Sign Up -->
+                <div class="switch-auth">
+                    <p>Vous n'avez pas encore de compte ? <a href="./signup.html">Inscrivez-vous</a></p>
+                </div>
+
+                <div class="back-link">
+                    <a href="./quiz.html">← Retour à l'accueil</a>
+                </div>
+
+                <div class="has-text-centered mt-5">
+                    <p style="color: #928374; font-size: 0.9rem;">
+                        En vous inscrivant, vous acceptez de jouer de manière responsable 🍹
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
