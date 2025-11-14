@@ -1,5 +1,5 @@
 import random
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 from flask_wtf import FlaskForm
 from wtforms import StringField
 from wtforms.validators import DataRequired
@@ -34,21 +34,12 @@ def lobby():
 
 @app.route('/game/create', methods=['GET', 'POST'])
 def api_getrandomcocktail():
+    game_id = request.args.get('game_id')
+    GAME_manager.start(game_id)
+    data = GAME_manager.info(game_id)
 
-    data = {
-        "drinks": [
-            {
-                "idDrink": "11112",
-                "strDrink": "Bloody Maria",
-                "strDrinkThumb": "https://www.thecocktaildb.com/images/media/drink/yz0j6z1504389461.jpg"
-            }
-        ]
-    }
-    
-    cocktail = CocktailForm()
-    cocktail_name = data['drinks'][0]['strDrink']
-    image_url = data['drinks'][0]['strDrinkThumb']
-    return render_template('game.html', image_url=image_url, cocktail_name=cocktail_name)
+    image_url = data['imageUrl']
+    return render_template('game.html', image_url=image_url)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

@@ -125,9 +125,9 @@
                     <p><strong>Lobby </strong></p>
                 </div>
                 <p>ID de la partie : {{ new_game_id }}</p>
-                <button class="button is-primary is-large mt-4" onclick="window.location.href='/game/create'">
-                    Lancer la party
-                </button>
+                <button class="button is-primary is-large mt-4" onclick="window.location.href='/game/create?game_id={{ new_game_id }}'">
+    Lancer la partie
+</button>
             </div>
         </div>
     </div>
