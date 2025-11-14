@@ -34,11 +34,11 @@ Aucun paramètre requis.
 **Response :**  
 Aucune réponse.
 
-### Récupérer un cocktail à deviner depuis un gameID
+### Récupérer les informations d'une partie depuis un gameID
 
-**URL :** `/api/game/get/image`  
+**URL :** `/api/game/get/info`  
 **Méthode :** `GET`  
-**Description :** Récupère l'image du cocktail à deviner avec le gameID. Il faut lancer la partie avant.
+**Description :** Récupère les informations concernant la partie avec le gameID. Il faut lancer la partie avant.
 
 **Request :**  
 ```json
