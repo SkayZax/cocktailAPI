@@ -18,6 +18,8 @@ wheels/
 .installed.cfg
 *.egg
 
+.sql
+
 *.manifest
 *.spec
 
