@@ -8,7 +8,7 @@ from wtforms.validators import DataRequired
 from modules.game import Game
 from modules.db import close_db
 
-GAME = Game()
+GAME_manager = Game()
 
 app = Flask(__name__)
 app.secret_key = random.randbytes(32)
@@ -18,15 +18,23 @@ app.secret_key = random.randbytes(32)
 def teardown_db(exception):
     close_db(exception)
 
-@app.route('/')
+@app.route('/', methods=['GET'])
 def quiz():
+
     return render_template('quiz.html')
 
 class CocktailForm(FlaskForm):
     postcode = StringField('postcode', validators=[DataRequired()])
 
-@app.route('/api/getrandomcocktail')
+@app.route('/game/lobby', methods=['GET'])
+def lobby():
+    new_game_id = GAME_manager.create()['gameId']
+    return render_template('lobby.html',new_game_id=new_game_id)
+
+
+@app.route('/game/create', methods=['GET', 'POST'])
 def api_getrandomcocktail():
+
     data = {
         "drinks": [
             {
