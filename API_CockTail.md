@@ -1,11 +1,11 @@
 
 ## Documentation CockTail API - Endpoints
 
-### 1. Lancer une partie
+### Création d'une partie
 
-**URL :** `/api/game/start`  
+**URL :** `/api/game/create`  
 **Méthode :** `GET`  
-**Description :** Démarre une nouvelle partie de CockTail et renvoie un identifiant unique pour la partie.
+**Description :** Crée une nouvelle partie de CockTail et renvoie un identifiant unique pour la partie.
 
 **Request :**  
 Aucun paramètre requis.
@@ -18,14 +18,34 @@ Aucun paramètre requis.
 }
 ```
 
-### 2. Récupérer un cocktail à deviner depuis un gameID
+### Lancer une partie
+
+**URL :** `/api/game/start`  
+**Méthode :** `POST`  
+**Description :** Lance une partie.
+
+**Request :**  
+```json
+{
+  "gameId": "abc123def456"
+}
+```
+
+**Response :**  
+Aucune réponse.
+
+### Récupérer un cocktail à deviner depuis un gameID
 
 **URL :** `/api/game/get/image`  
 **Méthode :** `GET`  
-**Description :** Récupère l'image du cocktail à deviner avec le gameID.
+**Description :** Récupère l'image du cocktail à deviner avec le gameID. Il faut lancer la partie avant.
 
 **Request :**  
-gameID: str
+```json
+{
+  "gameId": "abc123def456"
+}
+```
 
 **Response :**  
 
