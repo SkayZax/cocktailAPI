@@ -2,7 +2,7 @@ from flask import Flask, jsonify
 
 # API
 from api.CocktailDB import CocktailDB
-API_COCKTAIL_DB = CocktailDB
+API_COCKTAIL_DB = CocktailDB()
 app = Flask(__name__)
 
 @app.route('/')
