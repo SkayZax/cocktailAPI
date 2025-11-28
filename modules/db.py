@@ -47,6 +47,14 @@ class DB:
         get_db().commit()
         return True
 
+    def get_game_ingredients(self, game_id: str):
+        cursor = get_db().cursor()
+        cursor.execute("SELECT listeIngredients FROM game WHERE id = ?", (game_id,))
+        row = cursor.fetchone()
+        if row is None:
+            return None
+        return json.loads(row["listeIngredients"])
+
     def get_game_info(self, game_id: str) -> dict | None:
         cursor = get_db().cursor()
         cursor.execute(

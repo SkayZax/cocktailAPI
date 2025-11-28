@@ -1,5 +1,5 @@
 import random
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 from flask_wtf import FlaskForm
 from wtforms import StringField
 from wtforms.validators import DataRequired
@@ -8,7 +8,7 @@ from wtforms.validators import DataRequired
 from modules.game import Game
 from modules.db import close_db
 
-GAME = Game()
+GAME_manager = Game()
 
 app = Flask(__name__)
 app.secret_key = random.randbytes(32)
@@ -18,29 +18,38 @@ app.secret_key = random.randbytes(32)
 def teardown_db(exception):
     close_db(exception)
 
-@app.route('/')
-def quiz():
+@app.route('/', methods=['GET'])
+def index():
     return render_template('quiz.html')
 
 class CocktailForm(FlaskForm):
     postcode = StringField('postcode', validators=[DataRequired()])
 
-@app.route('/api/getrandomcocktail')
-def api_getrandomcocktail():
-    data = {
-        "drinks": [
-            {
-                "idDrink": "11112",
-                "strDrink": "Bloody Maria",
-                "strDrinkThumb": "https://www.thecocktaildb.com/images/media/drink/yz0j6z1504389461.jpg"
-            }
-        ]
-    }
-    
-    cocktail = CocktailForm()
-    cocktail_name = data['drinks'][0]['strDrink']
-    image_url = data['drinks'][0]['strDrinkThumb']
-    return render_template('game.html', image_url=image_url, cocktail_name=cocktail_name)
+@app.route('/game/lobby', methods=['GET'])
+def game_lobby():
+    new_game_id = GAME_manager.create()['gameId']
+    return render_template('lobby.html',new_game_id=new_game_id)
+
+@app.route('/game/answer', methods=['POST'])
+def game_answer():
+    if 'ingredient_name' in request.form.keys() and 'game_id' in request.form.keys():
+        name_ing = request.form['ingredient_name']
+        game_id = request.form['game_id']
+        if name_ing is not None and game_id is not None:
+            return jsonify(GAME_manager.answer(game_id=game_id, ingredient_name=name_ing))
+        else:
+            return jsonify({'error': 'ingredient_name required'})
+    else:
+        return jsonify({'error': 'Vous devez fournir un ingredient_name dans le form'})
+
+@app.route('/game/create', methods=['GET', 'POST'])
+def game_create():
+    game_id = request.args.get('game_id')
+    GAME_manager.start(game_id)
+    data = GAME_manager.info(game_id)
+
+    image_url = data['imageUrl']
+    return render_template('game.html', image_url=image_url)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
