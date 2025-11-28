@@ -175,19 +175,16 @@
     </style>
 </head>
 <body>
-    <!-- Header avec nom -->
     <div class="header">
         <div class="header-title">🍹 COCKTAIL QUIZ</div>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
         <div class="container">
             <div class="auth-container">
 
                 <p class="subtitle has-text-centered mb-6">Créez votre compte pour sauvegarder vos scores</p>
 
-                <!-- FORMULAIRE D'INSCRIPTION -->
                 <form method="POST" action="/register">
                     <div class="field">
                         <label class="label">Nom d'utilisateur</label>
@@ -233,13 +230,12 @@
                     </div>
                 </form>
 
-                <!-- Lien vers Login -->
                 <div class="switch-auth">
-                    <p>Vous avez déjà un compte ? <a href="./login.html">Connectez-vous</a></p>
+                    <p>Vous avez déjà un compte ? <a onclick="window.location.href='/login'">Connectez-vous</a></p>
                 </div>
 
                 <div class="back-link">
-                    <a href="./quiz.html">← Retour à l'accueil</a>
+                    <a onclick="window.location.href='/'">← Retour à l'accueil</a>
                 </div>
 
                 <div class="has-text-centered mt-5">

@@ -175,18 +175,15 @@
     </style>
 </head>
 <body>
-    <!-- Header avec nom -->
     <div class="header">
         <div class="header-title">🍹 COCKTAIL QUIZ</div>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
         <div class="container">
             <div class="auth-container">
                 <p class="subtitle has-text-centered mb-6">Connectez-vous pour sauvegarder vos scores</p>
 
-                <!-- FORMULAIRE DE CONNEXION -->
                 <form method="POST" action="/login">
                     <div class="field">
                         <label class="label">Email ou Nom d'utilisateur</label>
@@ -201,41 +198,3 @@
                         <div class="control">
                             <input class="input is-medium" type="password" name="password"
                                    placeholder="••••••••" required>
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <label class="checkbox" style="color: var(--fg);">
-                            <input type="checkbox" name="remember_me">
-                            Se souvenir de moi
-                        </label>
-                    </div>
-
-                    <div class="field mt-5">
-                        <div class="control">
-                            <button type="submit" class="button is-primary is-fullwidth is-medium">
-                                Se connecter
-                            </button>
-                        </div>
-                    </div>
-                </form>
-
-                <!-- Lien vers Sign Up -->
-                <div class="switch-auth">
-                    <p>Vous n'avez pas encore de compte ? <a href="./signup.html">Inscrivez-vous</a></p>
-                </div>
-
-                <div class="back-link">
-                    <a href="./quiz.html">← Retour à l'accueil</a>
-                </div>
-
-                <div class="has-text-centered mt-5">
-                    <p style="color: #928374; font-size: 0.9rem;">
-                        En vous inscrivant, vous acceptez de jouer de manière responsable 🍹
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</body>
-</html>
