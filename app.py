@@ -30,6 +30,17 @@ def game_lobby():
     new_game_id = GAME_manager.create()['gameId']
     return render_template('lobby.html',new_game_id=new_game_id)
 
+@app.route('/game/answer', methods=['POST'])
+def game_answer():
+    if 'ingredient_name' in request.form.keys() and 'game_id' in request.form.keys():
+        name_ing = request.form['ingredient_name']
+        game_id = request.form['game_id']
+        if name_ing is not None and game_id is not None:
+            return jsonify(GAME_manager.answer(game_id=game_id, ingredient_name=name_ing))
+        else:
+            return jsonify({'error': 'ingredient_name required'})
+    else:
+        return jsonify({'error': 'Vous devez fournir un ingredient_name dans le form'})
 
 @app.route('/game/create', methods=['GET', 'POST'])
 def game_create():
