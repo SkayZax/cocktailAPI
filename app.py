@@ -59,5 +59,9 @@ def signup():
 def login():
     return render_template('login.html')
 
+@app.route('/scoreboard', methods=['GET', 'POST'])
+def screboard():
+    return render_template('scoreboard.html')
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
