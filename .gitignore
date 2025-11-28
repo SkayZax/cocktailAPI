@@ -17,8 +17,8 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-
-*.sql
+.db
+.sql
 
 *.manifest
 *.spec
@@ -83,5 +83,3 @@ dmypy.json
 
 *.bak
 *.orig
-bdd.sql
-*.sql
