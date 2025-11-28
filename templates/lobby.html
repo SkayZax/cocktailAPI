@@ -3,133 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cocktail Quiz</title>
+    <title>Cocktail Quiz - Lobby</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <style>
+        /* CSS INTÉGRÉ (STYLE + THEME JOUR/NUIT + STYLE ++) */
         :root {
-            --bg: #282828;
-            --bg1: #3c3836;
-            --bg2: #504945;
-            --fg: #ebdbb2;
-            --red: #fb4934;
-            --green: #b8bb26;
-            --yellow: #fabd2f;
-            --blue: #83a598;
-            --purple: #d3869b;
-            --aqua: #8ec07c;
-            --orange: #fe8019;
+            --bg: #282828; --bg1: #3c3836; --bg2: #504945; --fg: #ebdbb2;
+            --red: #fb4934; --green: #b8bb26; --yellow: #fabd2f; --blue: #83a598;
+            --purple: #d3869b; --aqua: #8ec07c; --orange: #fe8019;
         }
 
-        body {
-            background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%);
-            color: var(--fg);
-            min-height: 100vh;
-            padding: 0;
-        }
+        body { transition: background 0.5s ease, color 0.5s ease, opacity 1s ease-in-out; }
+        body { background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%); color: var(--fg); min-height: 100vh; padding: 0; }
+        body.light { --bg: #fbf1c7; --bg1: #ebdbb2; --bg2: #d5c4a1; --fg: #3c3836; background: linear-gradient(135deg, var(--bg) 0%, #ebdbb2 100%); }
 
-        /* Header simple */
-        .header {
-            background-color: var(--bg1);
-            border-bottom: 2px solid var(--bg2);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-        }
+        .title, .subtitle, .label, .help { color: var(--fg) !important; transition: color 0.5s ease; }
 
-        .header-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--fg);
-        }
+        .box { background-color: var(--bg1); border: 2px solid var(--bg2); color: var(--fg); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); border-radius: 8px; transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease; }
+        body.light .box { background-color: var(--bg1); border-color: var(--bg2); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); }
 
-        .main-content {
-            padding: 2rem 1rem;
-        }
+        .header { background-color: var(--bg1); border-bottom: 2px solid var(--bg2); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); transition: background-color 0.5s ease, border-color 0.5s ease; }
+        body.light .header { background-color: var(--bg1); border-bottom-color: var(--bg2); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
 
-        .box {
-            background-color: var(--bg1);
-            border: 2px solid var(--bg2);
-            color: var(--fg);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            border-radius: 4px;
-        }
+        .header-title-link, .header-title { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: var(--fg); cursor: pointer; text-decoration: none; transition: all 0.3s ease; }
+        .header-title-link:hover { color: var(--aqua); transform: scale(1.05); }
 
-        .title, .subtitle {
-            color: var(--fg) !important;
-        }
+        .main-content { padding: 4rem 1rem; }
 
-        .title.is-2 {
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            letter-spacing: 2px;
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 3rem;
-        }
+        .title.is-3 { font-size: 2.5rem; font-weight: 700; }
+        .title.is-2 { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); letter-spacing: 2px; font-size: 4rem; font-weight: 800; margin-bottom: 3rem; }
 
-        .button {
-            transition: all 0.2s ease;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .button:hover {
-            filter: brightness(1.1);
-            transform: translateY(-2px);
-        }
-
-        .button.is-primary {
-            background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%);
-            border: none;
-        }
-
-        .button.is-primary:hover {
-            background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
-        }
-
-        .button.is-link {
-            background: transparent;
-            border: 2px solid var(--aqua);
-            color: var(--aqua);
-        }
-
-        .button.is-link:hover {
-            background-color: var(--aqua);
-            color: var(--bg);
-        }
+        .button { transition: all 0.2s ease; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .button:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }
+        .button.is-primary { background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%); border: none; color: var(--fg); }
+        .button.is-primary:hover { background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%); }
+        .button.is-link { background: transparent; border: 2px solid var(--aqua); color: var(--aqua); }
+        .button.is-link:hover { background-color: var(--aqua); color: var(--bg); }
     </style>
 </head>
-<body>
-    <!-- Header avec bouton Sign Up -->
+<body style="opacity: 0;">
     <div class="header">
-        <div class="header-title">🍹 COCKTAIL QUIZ</div>
-        <a class="button is-link" href="./signup.html">
-            Sign Up
-        </a>
+        <div class="header-title">
+            <a onclick="window.location.href='/'" class="header-title-link">🍹 COCKTAIL QUIZ</a>
+        </div>
+
+        <div class="is-flex is-align-items-center">
+            <button id="theme-toggle" class="button is-link is-small mr-3">
+                <span class="icon">☀️</span>
+            </button>
+
+            <button class="button is-link is-small" onclick="window.location.href='/login'">
+                Mon Compte
+            </button>
+        </div>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
         <div class="container">
-            <!-- Notifications -->
-            <div id="notifications" style="position: fixed; top: 20px; right: 20px; z-index: 1000; max-width: 400px;"></div>
-
-            <!-- Écran de départ -->
-            <div id="startScreen" class="box has-text-centered">
-                <h2 class="title is-3 mt-4">Cocktail Quiz</h2>
-                <p class="subtitle mb-5">Devinez tous les ingrédients du cocktail mystère</p>
+            <div id="lobbyScreen" class="box has-text-centered" style="max-width: 600px; margin: 0 auto;">
+                <h2 class="title is-3 mt-4">Lobby de Partie</h2>
+                <p class="subtitle mb-5">Prêt à commencer le quiz ?</p>
                 <div class="content">
-                    <p><strong>Lobby </strong></p>
+                    <p>ID de la partie : {{ new_game_id }}</p>
+                                <button class="button is-primary is-large mt-4" onclick="window.location.href='/game/create?game_id={{ new_game_id }}'">
+                    Lancer la partie
+                </button>
                 </div>
-                <p>ID de la partie : {{ new_game_id }}</p>
-                <button class="button is-primary is-large mt-4" onclick="window.location.href='/game/create?game_id={{ new_game_id }}'">
-    Lancer la partie
-</button>
             </div>
         </div>
     </div>
+
+    <script>
+        const toggleButton = document.getElementById('theme-toggle');
+        const body = document.body;
+        const themeKey = 'quizTheme';
+
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                body.classList.add('light');
+                toggleButton.innerHTML = '<span class="icon">🌙</span>';
+            } else {
+                body.classList.remove('light');
+                toggleButton.innerHTML = '<span class="icon">☀️</span>';
+            }
+        }
+
+        const currentTheme = localStorage.getItem(themeKey) || 'dark';
+        applyTheme(currentTheme);
+
+        toggleButton.addEventListener('click', () => {
+            const newTheme = body.classList.contains('light') ? 'dark' : 'light';
+            localStorage.setItem(themeKey, newTheme);
+            applyTheme(newTheme);
+        });
+
+        document.addEventListener("DOMContentLoaded", function(event) { body.style.opacity = 1; });
+    </script>
 </body>
 </html>
