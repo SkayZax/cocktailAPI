@@ -1,3 +1,5 @@
+from typing import Any
+
 from modules.db import DB
 from uuid import uuid4
 from api.CocktailAPI import CocktailAPI
@@ -8,6 +10,13 @@ cocktail_api = CocktailAPI()
 class Game:
     def __init__(self):
         pass
+
+    def answer(self, game_id, ingredient_name) -> bool | Any:
+        # BD
+        bd = DB()
+        if ingredient_name:
+            return ingredient_name in bd.get_game_ingredients(game_id)
+        return False
 
     def info(self, game_id) -> dict | None:
         # BD
