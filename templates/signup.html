@@ -43,6 +43,17 @@
             font-weight: 800;
             letter-spacing: 2px;
             color: var(--fg);
+            /* Ajout pour rendre le titre cliquable et changer le curseur */
+            cursor: pointer;
+            text-decoration: none; /* Pour éviter le soulignement si on utilise un <a> */
+            display: block; /* S'assurer que le lien prend tout l'espace du titre */
+        }
+
+        .header-title-link {
+            color: var(--fg);
+        }
+        .header-title-link:hover {
+            color: var(--aqua);
         }
 
         .main-content {
@@ -176,7 +187,9 @@
 </head>
 <body>
     <div class="header">
-        <div class="header-title">🍹 COCKTAIL QUIZ</div>
+        <div class="header-title">
+            <a onclick="window.location.href='/'" class="header-title-link">🍹 COCKTAIL QUIZ</a>
+        </div>
     </div>
 
     <div class="main-content">

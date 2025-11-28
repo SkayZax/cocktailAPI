@@ -43,6 +43,17 @@
             font-weight: 800;
             letter-spacing: 2px;
             color: var(--fg);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .header-title-link {
+            color: var(--fg);
+            text-decoration: none;
+        }
+        .header-title-link:hover {
+            color: var(--aqua);
         }
 
         .main-content {
@@ -176,7 +187,9 @@
 </head>
 <body>
     <div class="header">
-        <div class="header-title">🍹 COCKTAIL QUIZ</div>
+        <div class="header-title">
+            <a onclick="window.location.href='/'" class="header-title-link">🍹 COCKTAIL QUIZ</a>
+        </div>
     </div>
 
     <div class="main-content">
@@ -199,7 +212,6 @@
                             <input class="input is-medium" type="password" name="password"
                                    placeholder="••••••••" required>
                         </div>
-                    </div>
                     <div class="field mt-5">
                         <div class="control">
                             <button type="submit" class="button is-primary is-fullwidth is-medium">
@@ -210,7 +222,7 @@
                 </form>
 
                 <div class="switch-auth">
-                    <p>Vous n'avez pas encore de compte ? <a onclick="window.location.href='/signup'">Créez-en un</a></p>
+                    <p>Vous n'avez **pas encore** de compte ? <a onclick="window.location.href='/signup'">Créez-en un</a></p>
                 </div>
 
                 <div class="back-link">
