@@ -45,7 +45,7 @@ def signup():
     return render_template('signup.html')
 
 @app.route('/login', methods=['GET', 'POST'])
-def signup():
+def login():
     return render_template('login.html')
 
 if __name__ == '__main__':
