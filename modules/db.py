@@ -31,31 +31,7 @@ class DB:
                 started TIMESTAMP DEFAULT 0
             )
         """)
-        cursor.execute("""
-            CREATE TABLE IF NOT EXISTS ingredients (
-                id INTEGER PRIMARY KEY,
-                liste TEXT NOT NULL
-           )
-       """)
         db.commit()
-
-    def set_ingredients_list(self, ingredients: list[str]) -> bool:
-        cursor = get_db().cursor()
-        ingredients_json = json.dumps(ingredients)  # <-- conversion JSON
-        cursor.execute(
-            """INSERT OR REPLACE INTO ingredients(id, liste) VALUES (0, ?)""",
-            (ingredients_json,)
-        )
-        get_db().commit()
-        return True
-
-    def get_ingredients(self) -> list[str]:
-        cursor = get_db().cursor()
-        cursor.execute("SELECT liste FROM ingredients WHERE id = 0")
-        row = cursor.fetchone()
-        if row is None:
-            return []
-        return json.loads(row["liste"])
 
     def if_game_id_exist(self, game_id: str) -> bool:
         cursor = get_db().cursor()

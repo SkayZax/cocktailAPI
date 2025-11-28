@@ -1,5 +1,7 @@
 from typing import Any
 
+from flask import jsonify
+
 from modules.db import DB
 from uuid import uuid4
 from api.CocktailAPI import CocktailAPI
@@ -9,7 +11,10 @@ cocktail_api = CocktailAPI()
 
 class Game:
     def __init__(self):
-        pass
+        self.json_ingredients = cocktail_api.get_liste_ingredients()
+
+    def get_json_ingredients(self):
+        return jsonify(self.json_ingredients)
 
     def answer(self, game_id, ingredient_name) -> bool | Any:
         # BD
