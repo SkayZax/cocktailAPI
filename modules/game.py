@@ -13,8 +13,8 @@ class Game:
         # BD
         bd = DB()
         """Récupère les informations sur la partie en cours"""
-        if bd.game_id_exist(game_id):
-            info = bd.game_info(game_id)
+        if bd.if_game_id_exist(game_id):
+            info = bd.get_game_info(game_id)
             if info['started']!=0:
                 return info
         return None
@@ -23,8 +23,8 @@ class Game:
         # BD
         bd = DB()
         """Lance une partie"""
-        if bd.game_id_exist(game_id):
-            if bd.game_start(game_id):
+        if bd.if_game_id_exist(game_id):
+            if bd.set_game_start(game_id):
                 return True
         return False
 
@@ -34,7 +34,7 @@ class Game:
         """Création d'une partie"""
         # Création d'un uid
         uid = str(uuid4())
-        while bd.game_id_exist(uid) is True:
+        while bd.if_game_id_exist(uid) is True:
             uid = str(uuid4())
 
         # Récupération cocktail au hasard
@@ -47,7 +47,7 @@ class Game:
         liste_ingredients = cocktail_api.getingredientsfromjson(cocktail_json)
 
         # Insertion en BD
-        bd.add_game(
+        bd.create_game(
             game_id=uid,
             id_drink=id_cocktail,
             image_url=image_cocktail,

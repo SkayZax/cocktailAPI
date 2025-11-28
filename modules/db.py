@@ -33,12 +33,12 @@ class DB:
         """)
         db.commit()
 
-    def game_id_exist(self, game_id: str) -> bool:
+    def if_game_id_exist(self, game_id: str) -> bool:
         cursor = get_db().cursor()
         cursor.execute("SELECT 1 FROM game WHERE id = ?", (game_id,))
         return cursor.fetchone() is not None
 
-    def game_start(self, game_id: str) -> bool:
+    def set_game_start(self, game_id: str) -> bool:
         cursor = get_db().cursor()
         cursor.execute(
             "UPDATE game SET started = ? WHERE id = ?",
@@ -47,7 +47,7 @@ class DB:
         get_db().commit()
         return True
 
-    def game_info(self, game_id: str) -> dict | None:
+    def get_game_info(self, game_id: str) -> dict | None:
         cursor = get_db().cursor()
         cursor.execute(
             "SELECT id, idDrink, imageUrl, created, started FROM game WHERE id = ?",
@@ -63,7 +63,7 @@ class DB:
             "started": result["started"]
         }
 
-    def add_game(self, game_id: str, id_drink: int, image_url: str, nom_cocktail: str, liste_ingredients: list):
+    def create_game(self, game_id: str, id_drink: int, image_url: str, nom_cocktail: str, liste_ingredients: list):
         cursor = get_db().cursor()
         liste_ingredients_json = json.dumps(liste_ingredients)
         cursor.execute(
