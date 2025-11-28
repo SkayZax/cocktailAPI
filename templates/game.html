@@ -101,7 +101,38 @@
             background-color: var(--aqua);
             color: var(--bg);
         }
+
+         .search-container {
+            position: relative;
+        }
+        #results-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            max-height: 300px;
+            overflow-y: auto;
+            background-color: var(--bg1);
+            border: 1px solid var(--bg2);
+            border-radius: 0 0 4px 4px;
+            display: none; /* Caché par défaut */
+        }
+
+        .result-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--bg2);
+            color: var(--fg);
+        }
+
+        .result-item:hover {
+            background-color: var(--bg2);
+            color: var(--aqua);
+        }
+
     </style>
+
 </head>
 <body>
     <!-- Header avec bouton Sign Up -->
@@ -116,11 +147,122 @@
     <!-- Main Content -->
     <div class="main-content">
         <div class="container">
-            <div id="image_cocktail">
-            <img src="{{ image_url }}" alt="Cocktail">
+            <div class="columns is-vcentered">
+                <div class="column is-half">
+                    <div id="image_cocktail">
+                        <img src="https://www.thecocktaildb.com/images/media/drink/vyxwut1468875960.jpg" alt="Cocktail">
+                    </div>
+                </div>
+
+                <div class="column is-half">
+                    <div class="mt-5">
+                        <div class="field has-addons search-container">
+                            <div class="control has-icons-left is-expanded">
+                                <input
+                                    class="input is-medium"
+                                    type="text"
+                                    id="search"
+                                    placeholder="Rechercher un ingrédient..."
+                                />
+                                <span class="icon is-small is-left">
+                                    🔍
+                                </span>
+                            </div>
+
+                            <div class="control">
+                                <button class="button is-primary is-medium">
+                                    Guess
+                                </button>
+                            </div>
+                             <div id="results-list"></div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
         </div>
 
         </div>
     </div>
+
+<script>
+
+        const ingredientsDB = [
+    ];
+
+            const searchInput = document.getElementById('search');
+            const resultsList = document.getElementById('results-list');
+            searchInput.addEventListener('input', function() {
+            const text = this.value.toLowerCase();
+            if (text.length === 0) {
+            resultsList.style.display = 'none';
+            return;
+            }
+            const filtered = ingredientsDB.filter(item =>
+            item.toLowerCase().includes(text)
+            );
+            const top10 = filtered.slice(0, 10);
+
+            displayResults(top10);
+    });
+
+            function displayResults(items) {
+        if (items.length === 0) {
+            resultsList.style.display = 'none';
+            return;
+        }
+
+        // On construit le HTML
+        resultsList.innerHTML = items.map(item =>
+            `<div class="result-item" onclick="selectItem('${item}')">${item}</div>`
+        ).join('');
+
+        resultsList.style.display = 'block'; // On affiche la boîte
+    }
+
+    // 4. QUAND ON CLIQUE SUR UN RÉSULTAT
+    function selectItem(item) {
+        searchInput.value = item;      // Remplit la barre
+        resultsList.style.display = 'none'; // Cache la liste
+    }
+
+    // (Optionnel) Cacher la liste si on clique ailleurs sur la page
+    document.addEventListener('click', function(e) {
+        if (!searchInput.contains(e.target) && !resultsList.contains(e.target)) {
+            resultsList.style.display = 'none';
+        }
+    });function displayResults(items) {
+        if (items.length === 0) {
+            resultsList.style.display = 'none';
+            return;
+        }
+
+        // On construit le HTML
+        resultsList.innerHTML = items.map(item =>
+            `<div class="result-item" onclick="selectItem('${item}')">${item}</div>`
+        ).join('');
+
+        resultsList.style.display = 'block'; // On affiche la boîte
+    }
+
+    // 4. QUAND ON CLIQUE SUR UN RÉSULTAT
+    function selectItem(item) {
+        searchInput.value = item;      // Remplit la barre
+        resultsList.style.display = 'none'; // Cache la liste
+    }
+
+    // (Optionnel) Cacher la liste si on clique ailleurs sur la page
+    document.addEventListener('click', function(e) {
+        if (!searchInput.contains(e.target) && !resultsList.contains(e.target)) {
+            resultsList.style.display = 'none';
+        }
+    });
+
+
+        </script>
 </body>
 </html>
