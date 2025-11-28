@@ -146,50 +146,53 @@
 
     <!-- Main Content -->
     <div class="main-content">
-        <div class="container">
-            <div class="columns is-vcentered">
-                <div class="column is-half">
-                    <div id="image_cocktail">
-                        <img src="https://www.thecocktaildb.com/images/media/drink/vyxwut1468875960.jpg" alt="Cocktail">
-                    </div>
+    <div class="container">
+        <div class="columns is-vcentered">
+            <div class="column is-half">
+                <div id="image_cocktail">
+                     <img src="{{ image_url }}" alt="Cocktail">
                 </div>
+            </div>
 
-                <div class="column is-half">
-                    <div class="mt-5">
-                        <div class="field has-addons search-container">
-                            <div class="control has-icons-left is-expanded">
-                                <input
-                                    class="input is-medium"
-                                    type="text"
-                                    id="search"
-                                    autocomplete="off"
-                                    autocapitalize="off"
-                                    placeholder="Rechercher un ingrédient..."
-                                />
-                                <span class="icon is-small is-left">
-                                    🔍
-                                </span>
+            <div class="column is-half">
+                <div class="mt-5">
+
+                    <div id="search-container" style="position: relative;">
+
+                        <form action="/game/answer" method="POST">
+
+                            <input type="hidden" name="game_id" value="{{ game_id }}">
+
+                            <div class="field has-addons">
+                                <div class="control has-icons-left is-expanded">
+                                    <input
+                                        class="input is-medium"
+                                        type="text"
+                                        id="search"
+                                        name="ingredient_name"  autocomplete="off"
+                                        autocapitalize="off"
+                                        placeholder="Rechercher un ingrédient..."
+                                    />
+                                    <span class="icon is-small is-left">
+                                        🔍
+                                    </span>
+                                </div>
+
+                                <div class="control">
+                                    <button type="submit" class="button is-primary is-medium">
+                                        Guess
+                                    </button>
+                                </div>
+                                <div id="results-list" class="box" style="padding:0;"></div>
                             </div>
-
-                            <div class="control">
-                                <button class="button is-primary is-medium">
-                                    Guess
-                                </button>
-                            </div>
-                             <div id="results-list"></div>
-                        </div>
-
-
+                        </form>
+                        <div id="feedback-message" style="display:none;"></div>
                     </div>
                 </div>
             </div>
         </div>
-
-        </div>
-        </div>
-
-        </div>
     </div>
+</div>
 
 <script>
 
