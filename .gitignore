@@ -43,6 +43,7 @@ instance/
 *.db
 *.sqlite3
 *.sqlite
+*.sql
 .env
 .venv/
 venv/
