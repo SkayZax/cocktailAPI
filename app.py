@@ -19,21 +19,20 @@ def teardown_db(exception):
     close_db(exception)
 
 @app.route('/', methods=['GET'])
-def quiz():
-
+def index():
     return render_template('quiz.html')
 
 class CocktailForm(FlaskForm):
     postcode = StringField('postcode', validators=[DataRequired()])
 
 @app.route('/game/lobby', methods=['GET'])
-def lobby():
+def game_lobby():
     new_game_id = GAME_manager.create()['gameId']
     return render_template('lobby.html',new_game_id=new_game_id)
 
 
 @app.route('/game/create', methods=['GET', 'POST'])
-def api_getrandomcocktail():
+def game_create():
     game_id = request.args.get('game_id')
     GAME_manager.start(game_id)
     data = GAME_manager.info(game_id)
