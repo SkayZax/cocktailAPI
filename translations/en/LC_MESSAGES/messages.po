@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-04 15:55+0100\n"
-"PO-Revision-Date: 2025-12-04 16:00+0100\n"
+"POT-Creation-Date: 2025-12-04 16:07+0100\n"
+"PO-Revision-Date: 2025-12-04 16:10+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
 "Language-Team: en <LL@li.org>\n"
@@ -27,14 +27,17 @@ msgid "Connexion - Cocktail Quiz"
 msgstr "Login - Cocktail Quiz"
 
 #: templates/login.html:56 templates/quiz.html:45 templates/scoreboard.html:56
+#: templates/signup.html:54
 msgid "COCKTAIL QUIZ"
 msgstr "COCKTAIL QUIZ"
 
 #: templates/login.html:61 templates/quiz.html:52 templates/scoreboard.html:62
+#: templates/signup.html:59
 msgid "Passer en Français"
 msgstr "Switch to French"
 
 #: templates/login.html:64 templates/quiz.html:55 templates/scoreboard.html:65
+#: templates/signup.html:62
 msgid "Switch to English"
 msgstr "Switch to English"
 
@@ -50,7 +53,7 @@ msgstr "Email or Username"
 msgid "votre@email.com ou pseudo"
 msgstr "your@email.com or username"
 
-#: templates/login.html:88
+#: templates/login.html:88 templates/signup.html:95
 msgid "Mot de passe"
 msgstr "Password"
 
@@ -67,6 +70,7 @@ msgid "Créez-en un"
 msgstr "Create one"
 
 #: templates/login.html:107 templates/scoreboard.html:103
+#: templates/signup.html:123
 msgid "Retour à l'accueil"
 msgstr "Back to home"
 
@@ -145,6 +149,58 @@ msgstr "Score"
 #: templates/scoreboard.html:90
 msgid "Cocktails Trouvés"
 msgstr "Cocktails Found"
+
+#: templates/signup.html:6
+msgid "Inscription - Cocktail Quiz"
+msgstr "Sign Up - Cocktail Quiz"
+
+#: templates/signup.html:75
+msgid "Créez votre compte pour sauvegarder vos scores"
+msgstr "Create your account to save your scores"
+
+#: templates/signup.html:80
+msgid "Nom d'utilisateur"
+msgstr "Username"
+
+#: templates/signup.html:82
+msgid "Choisissez un pseudo"
+msgstr "Choose a username"
+
+#: templates/signup.html:84
+msgid "Entre 3 et 20 caractères"
+msgstr "Between 3 and 20 characters"
+
+#: templates/signup.html:88
+msgid "Email"
+msgstr "Email"
+
+#: templates/signup.html:90
+msgid "votre@email.com"
+msgstr "your@email.com"
+
+#: templates/signup.html:99
+msgid "Au moins 6 caractères"
+msgstr "At least 6 characters"
+
+#: templates/signup.html:103
+msgid "Confirmer le mot de passe"
+msgstr "Confirm Password"
+
+#: templates/signup.html:112
+msgid "Créer mon compte"
+msgstr "Create my account"
+
+#: templates/signup.html:119
+msgid "Vous avez déjà un compte ?"
+msgstr "Already have an account?"
+
+#: templates/signup.html:119
+msgid "Connectez-vous"
+msgstr "Log in"
+
+#: templates/signup.html:128
+msgid "En vous inscrivant, vous acceptez de jouer de manière responsable"
+msgstr "By signing up, you agree to play responsibly"
 
 #: venv/Lib/site-packages/click/_termui_impl.py:613
 #, python-brace-format

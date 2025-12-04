@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-04 15:55+0100\n"
+"POT-Creation-Date: 2025-12-04 16:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,14 +26,17 @@ msgid "Connexion - Cocktail Quiz"
 msgstr ""
 
 #: templates/login.html:56 templates/quiz.html:45 templates/scoreboard.html:56
+#: templates/signup.html:54
 msgid "COCKTAIL QUIZ"
 msgstr ""
 
 #: templates/login.html:61 templates/quiz.html:52 templates/scoreboard.html:62
+#: templates/signup.html:59
 msgid "Passer en Français"
 msgstr ""
 
 #: templates/login.html:64 templates/quiz.html:55 templates/scoreboard.html:65
+#: templates/signup.html:62
 msgid "Switch to English"
 msgstr ""
 
@@ -49,7 +52,7 @@ msgstr ""
 msgid "votre@email.com ou pseudo"
 msgstr ""
 
-#: templates/login.html:88
+#: templates/login.html:88 templates/signup.html:95
 msgid "Mot de passe"
 msgstr ""
 
@@ -66,6 +69,7 @@ msgid "Créez-en un"
 msgstr ""
 
 #: templates/login.html:107 templates/scoreboard.html:103
+#: templates/signup.html:123
 msgid "Retour à l'accueil"
 msgstr ""
 
@@ -143,6 +147,58 @@ msgstr ""
 
 #: templates/scoreboard.html:90
 msgid "Cocktails Trouvés"
+msgstr ""
+
+#: templates/signup.html:6
+msgid "Inscription - Cocktail Quiz"
+msgstr ""
+
+#: templates/signup.html:75
+msgid "Créez votre compte pour sauvegarder vos scores"
+msgstr ""
+
+#: templates/signup.html:80
+msgid "Nom d'utilisateur"
+msgstr ""
+
+#: templates/signup.html:82
+msgid "Choisissez un pseudo"
+msgstr ""
+
+#: templates/signup.html:84
+msgid "Entre 3 et 20 caractères"
+msgstr ""
+
+#: templates/signup.html:88
+msgid "Email"
+msgstr ""
+
+#: templates/signup.html:90
+msgid "votre@email.com"
+msgstr ""
+
+#: templates/signup.html:99
+msgid "Au moins 6 caractères"
+msgstr ""
+
+#: templates/signup.html:103
+msgid "Confirmer le mot de passe"
+msgstr ""
+
+#: templates/signup.html:112
+msgid "Créer mon compte"
+msgstr ""
+
+#: templates/signup.html:119
+msgid "Vous avez déjà un compte ?"
+msgstr ""
+
+#: templates/signup.html:119
+msgid "Connectez-vous"
+msgstr ""
+
+#: templates/signup.html:128
+msgid "En vous inscrivant, vous acceptez de jouer de manière responsable"
 msgstr ""
 
 #: venv/Lib/site-packages/click/_termui_impl.py:613
