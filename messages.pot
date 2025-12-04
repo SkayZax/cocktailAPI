@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-04 15:48+0100\n"
+"POT-Creation-Date: 2025-12-04 15:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,15 +25,15 @@ msgstr ""
 msgid "Connexion - Cocktail Quiz"
 msgstr ""
 
-#: templates/login.html:56 templates/quiz.html:45
+#: templates/login.html:56 templates/quiz.html:45 templates/scoreboard.html:56
 msgid "COCKTAIL QUIZ"
 msgstr ""
 
-#: templates/login.html:61 templates/quiz.html:52
+#: templates/login.html:61 templates/quiz.html:52 templates/scoreboard.html:62
 msgid "Passer en Français"
 msgstr ""
 
-#: templates/login.html:64 templates/quiz.html:55
+#: templates/login.html:64 templates/quiz.html:55 templates/scoreboard.html:65
 msgid "Switch to English"
 msgstr ""
 
@@ -65,7 +65,7 @@ msgstr ""
 msgid "Créez-en un"
 msgstr ""
 
-#: templates/login.html:107
+#: templates/login.html:107 templates/scoreboard.html:103
 msgid "Retour à l'accueil"
 msgstr ""
 
@@ -119,6 +119,30 @@ msgstr ""
 
 #: templates/quiz.html:87
 msgid "Voir le Tableau des Scores"
+msgstr ""
+
+#: templates/scoreboard.html:8
+msgid "Cocktail Quiz - Tableau des Scores"
+msgstr ""
+
+#: templates/scoreboard.html:74
+msgid "Mon Compte"
+msgstr ""
+
+#: templates/scoreboard.html:82
+msgid "Tableau des Meilleurs Scores"
+msgstr ""
+
+#: templates/scoreboard.html:88
+msgid "Joueur"
+msgstr ""
+
+#: templates/scoreboard.html:89
+msgid "Score"
+msgstr ""
+
+#: templates/scoreboard.html:90
+msgid "Cocktails Trouvés"
 msgstr ""
 
 #: venv/Lib/site-packages/click/_termui_impl.py:613

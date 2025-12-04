@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-04 15:46+0100\n"
-"PO-Revision-Date: 2025-12-04 15:21+0100\n"
+"POT-Creation-Date: 2025-12-04 15:55+0100\n"
+"PO-Revision-Date: 2025-12-04 16:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
 "Language-Team: en <LL@li.org>\n"
@@ -26,15 +26,15 @@ msgstr "Postal Code"
 msgid "Connexion - Cocktail Quiz"
 msgstr "Login - Cocktail Quiz"
 
-#: templates/login.html:56 templates/quiz.html:45
+#: templates/login.html:56 templates/quiz.html:45 templates/scoreboard.html:56
 msgid "COCKTAIL QUIZ"
 msgstr "COCKTAIL QUIZ"
 
-#: templates/login.html:61 templates/quiz.html:52
+#: templates/login.html:61 templates/quiz.html:52 templates/scoreboard.html:62
 msgid "Passer en Français"
 msgstr "Switch to French"
 
-#: templates/login.html:64 templates/quiz.html:55
+#: templates/login.html:64 templates/quiz.html:55 templates/scoreboard.html:65
 msgid "Switch to English"
 msgstr "Switch to English"
 
@@ -66,7 +66,7 @@ msgstr "Don't have an account yet?"
 msgid "Créez-en un"
 msgstr "Create one"
 
-#: templates/login.html:107
+#: templates/login.html:107 templates/scoreboard.html:103
 msgid "Retour à l'accueil"
 msgstr "Back to home"
 
@@ -121,6 +121,30 @@ msgstr "Start Game"
 #: templates/quiz.html:87
 msgid "Voir le Tableau des Scores"
 msgstr "View Scoreboard"
+
+#: templates/scoreboard.html:8
+msgid "Cocktail Quiz - Tableau des Scores"
+msgstr "Cocktail Quiz - Scoreboard"
+
+#: templates/scoreboard.html:74
+msgid "Mon Compte"
+msgstr "My Account"
+
+#: templates/scoreboard.html:82
+msgid "Tableau des Meilleurs Scores"
+msgstr "High Score Table"
+
+#: templates/scoreboard.html:88
+msgid "Joueur"
+msgstr "Player"
+
+#: templates/scoreboard.html:89
+msgid "Score"
+msgstr "Score"
+
+#: templates/scoreboard.html:90
+msgid "Cocktails Trouvés"
+msgstr "Cocktails Found"
 
 #: venv/Lib/site-packages/click/_termui_impl.py:613
 #, python-brace-format
