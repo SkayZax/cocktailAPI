@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-04 15:37+0100\n"
+"POT-Creation-Date: 2025-12-04 15:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,20 +21,60 @@ msgstr ""
 msgid "Code Postal"
 msgstr ""
 
-#: templates/quiz.html:8
-msgid "Cocktail Quiz - Accueil"
+#: templates/login.html:8
+msgid "Connexion - Cocktail Quiz"
 msgstr ""
 
-#: templates/quiz.html:45
+#: templates/login.html:56 templates/quiz.html:45
 msgid "COCKTAIL QUIZ"
 msgstr ""
 
-#: templates/quiz.html:52
+#: templates/login.html:61 templates/quiz.html:52
 msgid "Passer en Français"
 msgstr ""
 
-#: templates/quiz.html:55
+#: templates/login.html:64 templates/quiz.html:55
 msgid "Switch to English"
+msgstr ""
+
+#: templates/login.html:77
+msgid "Connectez-vous pour sauvegarder vos scores"
+msgstr ""
+
+#: templates/login.html:81
+msgid "Email ou Nom d'utilisateur"
+msgstr ""
+
+#: templates/login.html:83
+msgid "votre@email.com ou pseudo"
+msgstr ""
+
+#: templates/login.html:88
+msgid "Mot de passe"
+msgstr ""
+
+#: templates/login.html:96
+msgid "Se connecter"
+msgstr ""
+
+#: templates/login.html:103
+msgid "Vous n'avez pas encore de compte ?"
+msgstr ""
+
+#: templates/login.html:103
+msgid "Créez-en un"
+msgstr ""
+
+#: templates/login.html:107
+msgid "Retour à l'accueil"
+msgstr ""
+
+#: templates/login.html:112
+msgid "En vous connectant, vous acceptez de jouer de manière responsable"
+msgstr ""
+
+#: templates/quiz.html:8
+msgid "Cocktail Quiz - Accueil"
 msgstr ""
 
 #: templates/quiz.html:59
