@@ -22,9 +22,6 @@ def teardown_db(exception):
 def index():
     return render_template('quiz.html')
 
-class CocktailForm(FlaskForm):
-    postcode = StringField('postcode', validators=[DataRequired()])
-
 @app.route('/game/lobby', methods=['GET'])
 def game_lobby():
     new_game_id = GAME_manager.create()['gameId']
