@@ -148,8 +148,10 @@
     <div class="main-content">
     <div class="container">
 
-        <p>{{ found_ingredients }}</p>
-        <p>{{ tentatives }}</p>
+        <p>Ingrédients déjà trouvés : {{ found_ingredients }}</p>
+        <p>Nombre de tentatives effectuées : {{ tentatives }}</p>
+        <p>Réponse (CORRECT/FAUSSE) : {{ correct }}</p>
+        <p>Score : {{ score }}</p>
 
         <div class="columns is-vcentered">
             <div class="column is-half">
@@ -196,6 +198,9 @@
             </div>
         </div>
     </div>
+    <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
+        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+    </footer>
 </div>
     <script>
         const ingredientsDB = {{ liste_ingredients|tojson|safe }};
@@ -203,7 +208,7 @@
         const searchInput = document.getElementById("search");
         const resultsList = document.getElementById("results-list");
 
-        const ingredientsArray = Object.values(ingredientsDB); // ["Vodka", "Gin", ...]
+        const ingredientsArray = Object.values(ingredientsDB);
 
         searchInput.addEventListener("input", () => {
             const query = searchInput.value.toLowerCase().trim();
