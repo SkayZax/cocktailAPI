@@ -148,10 +148,50 @@
     <div class="main-content">
     <div class="container">
 
-        <p>Ingrédients déjà trouvés : {{ found_ingredients }}</p>
-        <p>Nombre de tentatives effectuées : {{ tentatives }}</p>
-        <p>Réponse (CORRECT/FAUSSE) : {{ correct }}</p>
-        <p>Score : {{ score }}</p>
+        <!-- Info Game -->
+        <div class="columns is-multiline mt-5">
+            <div class="column is-half">
+                <div class="box" style="border-left: 5px solid var(--aqua);">
+                    <h3 class="subtitle">Ingrédients déjà trouvés :</h3>
+                    {% if found_ingredients %}
+                        <ul>
+                            {% for ing in found_ingredients %}
+                                <li>🍹 {{ ing }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>Aucun ingrédient trouvé pour l'instant.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="column is-one-quarter">
+                <div class="box" style="border-left: 5px solid var(--yellow); text-align:center;">
+                    <h3 class="subtitle">Tentatives</h3>
+                    <p style="font-size:1.5rem; font-weight:bold;">{{ tentatives }}</p>
+                </div>
+            </div>
+
+            <div class="column is-one-quarter">
+                <div class="box" style="border-left: 5px solid {% if correct %}var(--green){% else %}var(--red){% endif %}; text-align:center;">
+                    <h3 class="subtitle">Réponse</h3>
+                    <p style="font-size:1.2rem; font-weight:bold;">
+                        {% if correct %}
+                            Bonne réponse ✅
+                        {% else %}
+                            Mauvaise réponse ❌
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="column is-half">
+                <div class="box" style="border-left: 5px solid var(--blue); text-align:center;">
+                    <h3 class="subtitle">Score</h3>
+                    <p style="font-size:1.5rem; font-weight:bold;">{{ score }}</p>
+                </div>
+            </div>
+        </div>
 
         <div class="columns is-vcentered">
             <div class="column is-half">
