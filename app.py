@@ -27,6 +27,22 @@ def game_lobby():
     new_game_id = GAME_manager.create()['gameId']
     return render_template('lobby.html',new_game_id=new_game_id)
 
+
+@app.route('/game/finished', methods=['GET'])
+def game_finished():
+    game_id = request.args.get('game_id')
+    data = GAME_manager.info(game_id)
+    score = GAME_manager.calculate_score(game_id)
+
+    return render_template('finish.html',
+        image_url=data['imageUrl'],
+        tentatives=data['tentatives'],
+        found_ingredients=data['found_ingredients'],
+        liste_ingredients=GAME_manager.get_json_ingredients(),
+        game_id=game_id,
+        score=score
+    )
+
 @app.route('/game/answer', methods=['POST', 'GET'])
 def game_answer():
     if request.method == 'GET':
