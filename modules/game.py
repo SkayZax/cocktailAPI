@@ -54,9 +54,10 @@ class Game:
         ingredients = db.get_game_ingredients(game_id)
         ingrediens_final = []
         reponses = db.get_found_ingredients(game_id)
+
         for ingredient_name in ingredients:
             if ingredient_name!=None:
-                ingrediens_final = ingredient_name
+                ingrediens_final.append(ingredient_name)
         return len(reponses)==len(ingrediens_final)
 
     def info(self, game_id: str) -> dict | None:
