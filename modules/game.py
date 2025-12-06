@@ -19,8 +19,11 @@ class Game:
 
         bd = DB()
         bd.increment_tentatives(game_id)
+        liste_game_ingredients = []
+        for ingredient in bd.get_game_ingredients(game_id):
+            liste_game_ingredients.append(str(ingredient).lower())
 
-        if ingredient_name in bd.get_game_ingredients(game_id):
+        if ingredient_name.lower() in liste_game_ingredients:
             bd.add_found_ingredient(game_id, ingredient_name)
             return True
         return False
@@ -28,12 +31,22 @@ class Game:
     def calculate_score(self, game_id: str) -> int:
         """Calcule le score final"""
         bd = DB()
-        ingredients = bd.get_game_ingredients(game_id)
+        ingredients = bd.get_found_ingredients(game_id)
         tentatives = bd.get_tentatives(game_id)
         if tentatives == 0:
             return 0
-        found = len(bd.get_found_ingredients(game_id))
-        score = int(found / tentatives * 100)
+
+        nb_point_bonne = 200
+        nb_point_fausse = -15
+
+        bonnes = len(ingredients)
+        mauvaises = tentatives - bonnes
+
+        score = bonnes * nb_point_bonne + mauvaises * nb_point_fausse
+
+        # Limiter le score entre 0 et 100
+        score = max(0, min(score, 100))
+
         return score
 
     def is_finished(self, game_id: str) -> bool:

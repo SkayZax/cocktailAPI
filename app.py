@@ -33,6 +33,9 @@ def game_answer():
         game_id = request.args.get('game_id')
         GAME_manager.start(game_id)
         data = GAME_manager.info(game_id)
+        score = GAME_manager.calculate_score(game_id)
+
+        print(data)
 
         return render_template(
             'game.html',
@@ -40,7 +43,8 @@ def game_answer():
             tentatives=data['tentatives'],
             found_ingredients=data['found_ingredients'],
             liste_ingredients=GAME_manager.get_json_ingredients(),
-            game_id=game_id
+            game_id=game_id,
+            score=score
         )
 
     if request.method == 'POST':
@@ -50,18 +54,24 @@ def game_answer():
             if name_ing is not None and game_id is not None:
                 correct = GAME_manager.answer(game_id=game_id, ingredient_name=name_ing)
                 finished = GAME_manager.is_finished(game_id)
-                score = GAME_manager.calculate_score(game_id) if finished else None
-                return jsonify({
-                    "correct": correct,
-                    "finished": finished,
-                    "score": score
-                })
-            else:
-                return jsonify({'error': 'ingredient_name required'})
-        else:
-            return jsonify({'error': 'Vous devez fournir un ingredient_name dans le form'})
+                score = GAME_manager.calculate_score(game_id)
+                data = GAME_manager.info(game_id)
 
-    return jsonify({"error": "Erreur inconnu, méthode non valide !"})
+                print(data)
+
+                if finished and correct:
+                    return redirect('/game/finished?game_id={}'.format(game_id))
+
+                return render_template(
+                    'game.html',
+                    image_url=data['imageUrl'],
+                    tentatives=data['tentatives'],
+                    found_ingredients=data['found_ingredients'],
+                    liste_ingredients=GAME_manager.get_json_ingredients(),
+                    game_id=game_id,
+                    correct=correct,
+                    score=score
+                )
 
 @app.route('/game/create', methods=['GET'])
 def game_create():
