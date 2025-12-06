@@ -7,6 +7,7 @@
     <!-- Le titre est marqué pour la traduction -->
     <title>{{ _('Cocktail Quiz - Accueil') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
         /* Styles Grayscale Dark/Light Theme */
         :root {
@@ -14,7 +15,6 @@
             --red: #fb4934; --green: #b8bb26; --yellow: #fabd2f; --blue: #83a598;
             --purple: #d3869b; --aqua: #8ec07c; --orange: #fe8019;
         }
-        body { transition: background 0.5s ease, color 0.5s ease, opacity 1s ease-in-out; }
         body { background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%); color: var(--fg); min-height: 100vh; padding: 0; }
         body.light { --bg: #fbf1c7; --bg1: #ebdbb2; --bg2: #d5c4a1; --fg: #3c3836; background: linear-gradient(135deg, var(--bg) 0%, #ebdbb2 100%); }
         .title, .subtitle, .label, .help { color: var(--fg) !important; transition: color 0.5s ease; }
@@ -75,7 +75,6 @@
                     <p><strong>{{ _('Règles du jeu :') }}</strong></p>
                     <p>{{ _("Regardez l'image du cocktail") }}<br>
                     {{ _('Devinez tous ses ingrédients') }}<br>
-                    {{ _("Utilisez des indices si besoin") }}<br>
                     {{ _('Trouvez-les tous pour gagner') }}</p>
                 </div>
                 <button class="button is-primary is-large mt-4" onclick="window.location.href='{{ url_for('game_lobby') }}'">
@@ -89,6 +88,9 @@
                 </p>
             </div>
         </div>
+        <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
+        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+    </footer>
     </div>
 
     <script>

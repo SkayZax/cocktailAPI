@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Félicitations ! - Cocktail Quiz</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+    <style>
+        :root {
+            --bg: #282828;
+            --bg1: #3c3836;
+            --bg2: #504945;
+            --fg: #ebdbb2;
+            --blue: #83a598;
+            --aqua: #8ec07c;
+            --yellow: #fabd2f;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%);
+            color: var(--fg);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .header {
+            background-color: var(--bg1);
+            border-bottom: 2px solid var(--bg2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--fg);
+            cursor: pointer;
+        }
+
+        .main-content {
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .message-winner {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--yellow); /* plus contrasté */
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+        }
+
+        .score-box {
+            display: inline-block;
+            background-color: var(--bg1);
+            border: 2px solid var(--bg2);
+            border-radius: 8px;
+            padding: 2rem 3rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .cocktail-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--aqua);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .cocktail-img {
+            display: block;
+            margin: 0 auto 1.5rem auto;
+            max-width: 300px;
+            border-radius: 8px;
+            border: 2px solid var(--bg2);
+        }
+
+        .button.is-primary {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%);
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+        }
+
+        .button.is-primary:hover {
+            background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
+            transform: translateY(-2px);
+        }
+
+        input.input {
+            background-color: var(--bg2);
+            color: var(--fg);
+            border: 2px solid var(--bg1);
+        }
+
+        input.input:focus {
+            border-color: var(--aqua);
+            box-shadow: 0 0 0 0.2rem rgba(142,192,124,0.25);
+        }
+
+        footer {
+            text-align:center;
+            padding:1.5rem;
+            color:#888;
+            font-size:0.9rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title" onclick="window.location.href='/'">
+            🍹 COCKTAIL QUIZ
+        </div>
+        <button class="button is-link" onclick="window.location.href='/login'">Connexion / Inscription</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content container">
+        <div class="message-winner">🎉 Félicitations ! 🎉</div>
+
+        <div class="score-box">
+            <div class="cocktail-title">{{ cocktail_name }}</div>
+
+            <img src="{{ image_url }}" alt="Cocktail" class="cocktail-img">
+
+            <p><strong>Score :</strong> {{ score }}</p>
+
+            <p><strong>Ingrédients trouvés :</strong></p>
+            <ul id="ingredients-list"></ul>
+
+            <form action="/scoreboard/add" method="POST" class="mt-4">
+                <div class="field">
+                    <label class="label">Votre pseudo</label>
+                    <div class="control">
+                        <input class="input" type="text" name="pseudo" placeholder="Entrez votre pseudo" required>
+                        <input type="hidden" name="game_id" value="{{ game_id }}">
+                    </div>
+                </div>
+                <div class="field mt-4">
+                    <div class="control">
+                        <button class="button is-primary" type="submit">Ajouter au scoreboard</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            const ingredients = {{ found_ingredients | tojson }};
+            const list = document.getElementById('ingredients-list');
+
+            ingredients.forEach(ingredient => {
+                const li = document.createElement('li');
+                li.textContent = ingredient;
+                list.appendChild(li);
+            });
+        </script>
+    </div>
+
+    <footer>
+        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+    </footer>
+
+</body>
+</html>

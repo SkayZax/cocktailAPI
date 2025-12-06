@@ -7,15 +7,14 @@
     <!-- Titre traduit -->
     <title>{{ _('Cocktail Quiz - Tableau des Scores') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
-        /* CSS INTÉGRÉ (STYLE + THEME JOUR/NUIT + STYLE ++) */
         :root {
             --bg: #282828; --bg1: #3c3836; --bg2: #504945; --fg: #ebdbb2;
             --red: #fb4934; --green: #b8bb26; --yellow: #fabd2f; --blue: #83a598;
             --purple: #d3869b; --aqua: #8ec07c; --orange: #fe8019;
         }
 
-        body { transition: background 0.5s ease, color 0.5s ease, opacity 1s ease-in-out; }
         body { background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%); color: var(--fg); min-height: 100vh; padding: 0; }
         body.light { --bg: #fbf1c7; --bg1: #ebdbb2; --bg2: #d5c4a1; --fg: #3c3836; background: linear-gradient(135deg, var(--bg) 0%, #ebdbb2 100%); }
 
@@ -34,7 +33,6 @@
 
         .auth-container { max-width: 800px; margin: 0 auto; width: 100%; }
 
-        /* Styles spécifiques au tableau */
         .table { background: transparent !important; }
         .table th { color: var(--aqua) !important; border-bottom-color: var(--bg2); }
         .table td { color: var(--fg); border-top-color: var(--bg2); }
@@ -91,11 +89,15 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>1</td><td>Iskeelz</td><td>2500</td><td>50</td></tr>
-                            <tr><td>2</td><td>singe</td><td>2100</td><td>42</td></tr>
-                            <tr><td>3</td><td>Hugogroscon</td><td>1850</td><td>38</td></tr>
-                            <tr><td>4</td><td>Loick le Goat</td><td>1500</td><td>30</td></tr>
-                            <tr><td>5</td><td>skayzeub</td><td>1200</td><td>25</td></tr>
+                            {% for item in liste %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ item.username }}</td>
+                                <td>{{ item.score }}</td>
+                                <td>{{ item.cocktail }}</td>
+                                <td>{{ item.created }}</td>
+                            </tr>
+                            {% endfor %}
                         </tbody>
                     </table>
                 </div>
@@ -132,5 +134,8 @@
 
         document.addEventListener("DOMContentLoaded", function(event) { body.style.opacity = 1; });
     </script>
+    <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
+        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+    </footer>
 </body>
 </html>

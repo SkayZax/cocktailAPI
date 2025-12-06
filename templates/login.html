@@ -7,6 +7,7 @@
     <!-- Titre traduit -->
     <title>{{ _('Connexion - Cocktail Quiz') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
         /* CSS INTÉGRÉ (STYLE + THEME JOUR/NUIT + STYLE ++) */
         :root {
@@ -15,7 +16,6 @@
             --purple: #d3869b; --aqua: #8ec07c; --orange: #fe8019;
         }
 
-        body { transition: background 0.5s ease, color 0.5s ease, opacity 1s ease-in-out; }
         body { background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%); color: var(--fg); min-height: 100vh; padding: 0; }
         body.light { --bg: #fbf1c7; --bg1: #ebdbb2; --bg2: #d5c4a1; --fg: #3c3836; background: linear-gradient(135deg, var(--bg) 0%, #ebdbb2 100%); }
 
@@ -114,6 +114,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 
     <script>
@@ -142,5 +143,8 @@
 
         document.addEventListener("DOMContentLoaded", function(event) { body.style.opacity = 1; });
     </script>
+<footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
+        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+    </footer>
 </body>
 </html>

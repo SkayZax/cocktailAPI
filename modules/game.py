@@ -1,7 +1,3 @@
-from typing import Any
-
-from flask import jsonify
-
 from modules.db import DB
 from uuid import uuid4
 from api.CocktailAPI import CocktailAPI
@@ -14,24 +10,84 @@ class Game:
         self.json_ingredients = cocktail_api.get_liste_ingredients()
 
     def get_json_ingredients(self):
-        return jsonify(self.json_ingredients)
+        return self.json_ingredients
 
-    def answer(self, game_id, ingredient_name) -> bool | Any:
-        # BD
+    def answer(self, game_id: str, ingredient_name: str) -> bool:
+        """Vérifie une réponse et met à jour tentatives et ingrédients trouvés"""
+        if not ingredient_name:
+            return False
+
         bd = DB()
-        if ingredient_name:
-            return ingredient_name in bd.get_game_ingredients(game_id)
+        bd.increment_tentatives(game_id)
+        liste_game_ingredients = []
+        for ingredient in bd.get_game_ingredients(game_id):
+            liste_game_ingredients.append(str(ingredient).lower())
+
+        if ingredient_name.lower() in liste_game_ingredients:
+            bd.add_found_ingredient(game_id, ingredient_name)
+            return True
         return False
 
-    def info(self, game_id) -> dict | None:
-        # BD
+    def calculate_score(self, game_id: str) -> int:
+        """Calcule le score final"""
         bd = DB()
-        """Récupère les informations sur la partie en cours"""
-        if bd.if_game_id_exist(game_id):
-            info = bd.get_game_info(game_id)
-            if info['started']!=0:
-                return info
+        ingredients = bd.get_found_ingredients(game_id)
+        tentatives = bd.get_tentatives(game_id)
+        if tentatives == 0:
+            return 0
+
+        nb_point_bonne = 200
+        nb_point_fausse = -15
+
+        bonnes = len(ingredients)
+        mauvaises = tentatives - bonnes
+
+        score = bonnes * nb_point_bonne + mauvaises * nb_point_fausse
+
+        score = max(score, 0)
+
+        return score
+
+    def is_finished(self, game_id: str) -> bool:
+        """Retourne True si tous les ingrédients ont été trouvés, sans se soucier de la casse ou des espaces"""
+        db = DB()
+        ingredients = db.get_game_ingredients(game_id)
+        ingrediens_final = []
+        reponses = db.get_found_ingredients(game_id)
+
+        for ingredient_name in ingredients:
+            if ingredient_name!=None:
+                ingrediens_final.append(ingredient_name)
+        return len(reponses)==len(ingrediens_final)
+
+    def info(self, game_id: str) -> dict | None:
+        """Récupère les informations sur la partie"""
+        bd = DB()
+        info = bd.get_game_info(game_id)
+        if info and info['started'] != 0:
+            # Ajouter tentatives et réponses trouvées
+            info['tentatives'] = bd.get_tentatives(game_id)
+            info['found_ingredients'] = bd.get_found_ingredients(game_id)
+            return info
         return None
+
+    def add_score(self, game_id: str, pseudo: str):
+        """Ajoute automatiquement le score d'une partie au scoreboard"""
+        bd = DB()
+        score = self.calculate_score(game_id)
+        info = bd.get_game_info(game_id)
+        cocktail_name = info['nomCocktail'] if info else "Cocktail inconnu"
+
+        bd.create_score(
+            score_id=str(uuid4()),
+            score=score,
+            username=pseudo,
+            cocktail=cocktail_name
+        )
+
+    def get_scoreboard(self) -> list[dict]:
+        db = DB()
+        return db.get_scoreboard()
 
     def start(self, game_id) -> bool:
         # BD
