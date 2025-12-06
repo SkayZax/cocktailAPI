@@ -2,10 +2,9 @@ import random
 from datetime import datetime
 from uuid import uuid4
 
-from flask import Flask, jsonify, render_template, request, redirect
-from flask_wtf import FlaskForm
-from wtforms import StringField
+from flask import Flask, jsonify, render_template, request, redirect, session, url_for
 from wtforms.validators import DataRequired
+from flask_babel import Babel, lazy_gettext as _, gettext as g
 
 # Game / DB
 from modules.game import Game
@@ -14,7 +13,40 @@ from modules.db import close_db
 GAME_manager = Game()
 
 app = Flask(__name__)
+# Utilisation d'une clé secrète pour les sessions
 app.secret_key = random.randbytes(32)
+
+# Configuration Flask-Babel pour l'internationalisation
+app.config['BABEL_DEFAULT_LOCALE'] = 'fr'
+app.config['LANGUAGES'] = {
+    'fr': 'Français',
+    'en': 'English'
+}
+
+# Initialisation de Babel
+babel = Babel(app)
+# Attachement de la fonction de sélection de locale via init_app
+babel.init_app(app, locale_selector=lambda: session.get('language', 'fr'))
+
+# --- CORRECTION FINALE POUR LE TEMPLATE ---
+# Ce bloc est crucial pour injecter l'objet 'babel' dans le contexte Jinja,
+# permettant l'accès à {{ babel.locale }} dans les templates.
+@app.context_processor
+def inject_babel_variable():
+    """Rend l'objet 'babel' disponible directement dans tous les templates pour accéder à babel.locale."""
+    return dict(babel=babel)
+# -----------------------------------------
+
+
+# Route pour changer la langue et la stocker en session
+@app.route('/set_language/<lang_code>')
+def set_language(lang_code):
+    if lang_code in app.config['LANGUAGES']:
+        session['language'] = lang_code
+
+    # Redirige l'utilisateur vers la page d'où il vient (request.referrer)
+    return redirect(request.referrer or url_for('index'))
+
 
 # Fermer la DB à la fin de chaque requête
 @app.teardown_appcontext
@@ -23,13 +55,13 @@ def teardown_db(exception):
 
 @app.route('/', methods=['GET'])
 def index():
+    # Rendu du template. Si votre fichier est quiz.html, changez 'index.html' ici.
     return render_template('quiz.html')
 
 @app.route('/game/lobby', methods=['GET'])
 def game_lobby():
     new_game_id = GAME_manager.create()['gameId']
-    return render_template('lobby.html',new_game_id=new_game_id)
-
+    return render_template('lobby.html', new_game_id=new_game_id)
 
 @app.route('/game/finished', methods=['GET'])
 def game_finished():

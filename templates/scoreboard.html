@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<!-- Injection de la locale actuelle -->
+<html lang="{{ babel.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cocktail Quiz - Tableau des Scores</title>
+    <!-- Titre traduit -->
+    <title>{{ _('Cocktail Quiz - Tableau des Scores') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
@@ -41,39 +43,49 @@
         .button:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }
         .button.is-primary { background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%); border: none; color: var(--fg); }
         .button.is-link { background: transparent; border: 2px solid var(--aqua); color: var(--aqua); }
+
+        /* Style boutons langue (Ajouté pour la cohérence) */
+        .lang-btn { padding: 0.5rem 0.75rem; font-weight: 700; }
     </style>
 </head>
 <body style="opacity: 0;">
     <div class="header">
         <div class="header-title">
-            <a onclick="window.location.href='/'" class="header-title-link">🍹 COCKTAIL QUIZ</a>
+            <a href="{{ url_for('index') }}" class="header-title-link">🍹 {{ _('COCKTAIL QUIZ') }}</a>
         </div>
 
         <div class="is-flex is-align-items-center">
+
+            <!-- AJOUT : Boutons de Changement de Langue -->
+            <a href="{{ url_for('set_language', lang_code='fr') }}" class="button is-link is-small lang-btn mr-2" title="{{ _('Passer en Français') }}">
+                FR
+            </a>
+            <a href="{{ url_for('set_language', lang_code='en') }}" class="button is-link is-small lang-btn mr-3" title="{{ _('Switch to English') }}">
+                ENG
+            </a>
+
             <button id="theme-toggle" class="button is-link is-small mr-3">
                 <span class="icon">☀️</span>
             </button>
 
-            <button class="button is-link is-small" onclick="window.location.href='/login'">
-                Connexion / Inscription
-            </button>
+            <a href="{{ url_for('login') }}" class="button is-link is-small">
+                {{ _('Mon Compte') }}
+            </a>
         </div>
     </div>
 
     <div class="main-content">
         <div class="container">
             <div class="auth-container">
-                <h1 class="title is-2 has-text-centered mb-5" style="color: var(--aqua);">🏆 Tableau des Meilleurs Scores</h1>
-
+                <h1 class="title is-2 has-text-centered mb-5" style="color: var(--aqua);">🏆 {{ _('Tableau des Meilleurs Scores') }}</h1>
                 <div class="box">
                     <table class="table is-fullwidth is-striped is-hoverable">
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Joueur</th>
-                                <th>Score</th>
-                                <th>Cocktail</th>
-                                <th>Date</th>
+                                <th>{{ _('Joueur') }}</th>
+                                <th>{{ _('Score') }}</th>
+                                <th>{{ _('Cocktails Trouvés') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -90,7 +102,7 @@
                     </table>
                 </div>
                 <div class="back-link has-text-centered mt-4">
-                    <a onclick="window.location.href='/'">← Retour à l'accueil</a>
+                    <a href="{{ url_for('index') }}">← {{ _("Retour à l'accueil") }}</a>
                 </div>
             </div>
         </div>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ babel.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Félicitations ! - Cocktail Quiz</title>
+    <title>{{ _('Félicitations ! - Cocktail Quiz') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
@@ -50,7 +50,7 @@
         .message-winner {
             font-size: 3rem;
             font-weight: 800;
-            color: var(--yellow); /* plus contrasté */
+            color: var(--yellow);
             margin-bottom: 2rem;
             text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
         }
@@ -121,36 +121,36 @@
     <!-- Header -->
     <div class="header">
         <div class="header-title" onclick="window.location.href='/'">
-            🍹 COCKTAIL QUIZ
+            🍹 {{ _('COCKTAIL QUIZ') }}
         </div>
-        <button class="button is-link" onclick="window.location.href='/login'">Connexion / Inscription</button>
+        <button class="button is-link" onclick="window.location.href='/login'">{{ _('Connexion / Inscription') }}</button>
     </div>
 
     <!-- Main Content -->
     <div class="main-content container">
-        <div class="message-winner">🎉 Félicitations ! 🎉</div>
+        <div class="message-winner">🎉 {{ _('Félicitations !') }} 🎉</div>
 
         <div class="score-box">
             <div class="cocktail-title">{{ cocktail_name }}</div>
 
-            <img src="{{ image_url }}" alt="Cocktail" class="cocktail-img">
+            <img src="{{ image_url }}" alt="{{ _('Cocktail') }}" class="cocktail-img">
 
-            <p><strong>Score :</strong> {{ score }}</p>
+            <p><strong>{{ _('Score') }} :</strong> {{ score }}</p>
 
-            <p><strong>Ingrédients trouvés :</strong></p>
+            <p><strong>{{ _('Ingrédients trouvés') }} :</strong></p>
             <ul id="ingredients-list"></ul>
 
             <form action="/scoreboard/add" method="POST" class="mt-4">
                 <div class="field">
-                    <label class="label">Votre pseudo</label>
+                    <label class="label">{{ _('Votre pseudo') }}</label>
                     <div class="control">
-                        <input class="input" type="text" name="pseudo" placeholder="Entrez votre pseudo" required>
+                        <input class="input" type="text" name="pseudo" placeholder="{{ _('Entrez votre pseudo') }}" required>
                         <input type="hidden" name="game_id" value="{{ game_id }}">
                     </div>
                 </div>
                 <div class="field mt-4">
                     <div class="control">
-                        <button class="button is-primary" type="submit">Ajouter au scoreboard</button>
+                        <button class="button is-primary" type="submit">{{ _('Ajouter au scoreboard') }}</button>
                     </div>
                 </div>
             </form>
@@ -169,7 +169,7 @@
     </div>
 
     <footer>
-        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+        {{ _('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.') }}
     </footer>
 
 </body>
