@@ -1,7 +1,3 @@
-from typing import Any
-
-from flask import jsonify
-
 from modules.db import DB
 from uuid import uuid4
 from api.CocktailAPI import CocktailAPI
@@ -14,7 +10,7 @@ class Game:
         self.json_ingredients = cocktail_api.get_liste_ingredients()
 
     def get_json_ingredients(self):
-        return jsonify(self.json_ingredients)
+        return self.json_ingredients
 
     def answer(self, game_id: str, ingredient_name: str) -> bool:
         """Vérifie une réponse et met à jour tentatives et ingrédients trouvés"""

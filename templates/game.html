@@ -147,6 +147,10 @@
     <!-- Main Content -->
     <div class="main-content">
     <div class="container">
+
+        <p>{{ found_ingredients }}</p>
+        <p>{{ tentatives }}</p>
+
         <div class="columns is-vcentered">
             <div class="column is-half">
                 <div id="image_cocktail">
@@ -193,79 +197,56 @@
         </div>
     </div>
 </div>
+    <script>
+        const ingredientsDB = {{ liste_ingredients|tojson|safe }};
 
-<script>
+        const searchInput = document.getElementById("search");
+        const resultsList = document.getElementById("results-list");
 
-        const ingredientsDB = [
-    ];
+        const ingredientsArray = Object.values(ingredientsDB); // ["Vodka", "Gin", ...]
 
-            const searchInput = document.getElementById('search');
-            const resultsList = document.getElementById('results-list');
-            searchInput.addEventListener('input', function() {
-            const text = this.value.toLowerCase();
-            if (text.length === 0) {
-            resultsList.style.display = 'none';
-            return;
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.toLowerCase().trim();
+
+            if (query.length === 0) {
+                resultsList.style.display = "none";
+                resultsList.innerHTML = "";
+                return;
             }
-            const filtered = ingredientsDB.filter(item =>
-            item.toLowerCase().includes(text)
-            );
-            const top10 = filtered.slice(0, 10);
 
-            displayResults(top10);
-    });
+            // filtrer les ingrédients
+            const matched = ingredientsArray.filter(ing =>
+                ing.toLowerCase().includes(query)
+            ).slice(0, 20); // max 20 résultats
 
-            function displayResults(items) {
-        if (items.length === 0) {
-            resultsList.style.display = 'none';
-            return;
-        }
+            if (matched.length === 0) {
+                resultsList.style.display = "none";
+                resultsList.innerHTML = "";
+                return;
+            }
 
-        // On construit le HTML
-        resultsList.innerHTML = items.map(item =>
-            `<div class="result-item" onclick="selectItem('${item}')">${item}</div>`
-        ).join('');
+            // remplir la liste
+            resultsList.innerHTML = matched
+                .map(m => `<div class="result-item">${m}</div>`)
+                .join("");
 
-        resultsList.style.display = 'block'; // On affiche la boîte
-    }
+            resultsList.style.display = "block";
+        });
 
-    // 4. QUAND ON CLIQUE SUR UN RÉSULTAT
-    function selectItem(item) {
-        searchInput.value = item;      // Remplit la barre
-        resultsList.style.display = 'none'; // Cache la liste
-    }
+        // clique sur un élément = remplir l’input
+        resultsList.addEventListener("click", (e) => {
+            if (e.target.classList.contains("result-item")) {
+                searchInput.value = e.target.textContent;
+                resultsList.style.display = "none";
+            }
+        });
 
-    //  Cacher la liste si on clique ailleurs sur la page
-    document.addEventListener('click', function(e) {
-        if (!searchInput.contains(e.target) && !resultsList.contains(e.target)) {
-            resultsList.style.display = 'none';
-        }
-    });function displayResults(items) {
-        if (items.length === 0) {
-            resultsList.style.display = 'none';
-            return;
-        }
-
-        // On construit le HTML
-        resultsList.innerHTML = items.map(item =>
-            `<div class="result-item" onclick="selectItem('${item}')">${item}</div>`
-        ).join('');
-
-        resultsList.style.display = 'block'; // On affiche la boîte
-    }
-
-    function selectItem(item) {
-        searchInput.value = item;      // Remplit la barre
-        resultsList.style.display = 'none'; // Cache la liste
-    }
-
-    document.addEventListener('click', function(e) {
-        if (!searchInput.contains(e.target) && !resultsList.contains(e.target)) {
-            resultsList.style.display = 'none';
-        }
-    });
-
-
-        </script>
+        // fermer si clic ailleurs
+        document.addEventListener("click", (e) => {
+            if (!searchInput.contains(e.target) && !resultsList.contains(e.target)) {
+                resultsList.style.display = "none";
+            }
+        });
+    </script>
 </body>
 </html>

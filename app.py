@@ -1,5 +1,5 @@
 import random
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, redirect
 from flask_wtf import FlaskForm
 from wtforms import StringField
 from wtforms.validators import DataRequired
@@ -27,37 +27,47 @@ def game_lobby():
     new_game_id = GAME_manager.create()['gameId']
     return render_template('lobby.html',new_game_id=new_game_id)
 
-@app.route('/game/answer', methods=['POST'])
+@app.route('/game/answer', methods=['POST', 'GET'])
 def game_answer():
-    if 'ingredient_name' in request.form.keys() and 'game_id' in request.form.keys():
-        name_ing = request.form['ingredient_name']
-        game_id = request.form['game_id']
-        if name_ing is not None and game_id is not None:
-            correct = GAME_manager.answer(game_id=game_id, ingredient_name=name_ing)
-            finished = GAME_manager.is_finished(game_id)
-            score = GAME_manager.calculate_score(game_id) if finished else None
-            return jsonify({
-                "correct": correct,
-                "finished": finished,
-                "score": score
-            })
-        else:
-            return jsonify({'error': 'ingredient_name required'})
-    else:
-        return jsonify({'error': 'Vous devez fournir un ingredient_name dans le form'})
+    if request.method == 'GET':
+        game_id = request.args.get('game_id')
+        GAME_manager.start(game_id)
+        data = GAME_manager.info(game_id)
 
-@app.route('/game/create', methods=['GET', 'POST'])
+        return render_template(
+            'game.html',
+            image_url=data['imageUrl'],
+            tentatives=data['tentatives'],
+            found_ingredients=data['found_ingredients'],
+            liste_ingredients=GAME_manager.get_json_ingredients(),
+            game_id=game_id
+        )
+
+    if request.method == 'POST':
+        if 'ingredient_name' in request.form.keys() and 'game_id' in request.form.keys():
+            name_ing = request.form['ingredient_name']
+            game_id = request.form['game_id']
+            if name_ing is not None and game_id is not None:
+                correct = GAME_manager.answer(game_id=game_id, ingredient_name=name_ing)
+                finished = GAME_manager.is_finished(game_id)
+                score = GAME_manager.calculate_score(game_id) if finished else None
+                return jsonify({
+                    "correct": correct,
+                    "finished": finished,
+                    "score": score
+                })
+            else:
+                return jsonify({'error': 'ingredient_name required'})
+        else:
+            return jsonify({'error': 'Vous devez fournir un ingredient_name dans le form'})
+
+    return jsonify({"error": "Erreur inconnu, méthode non valide !"})
+
+@app.route('/game/create', methods=['GET'])
 def game_create():
     game_id = request.args.get('game_id')
     GAME_manager.start(game_id)
-    data = GAME_manager.info(game_id)
-
-    return render_template(
-        'game.html',
-        image_url=data['imageUrl'],
-        tentatives=data['tentatives'],
-        found_ingredients=data['found_ingredients']
-    )
+    return redirect('/game/answer?game_id={}'.format(game_id), code=302)
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
