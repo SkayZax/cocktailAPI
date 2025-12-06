@@ -66,6 +66,24 @@ class Game:
             return info
         return None
 
+    def add_score(self, game_id: str, pseudo: str):
+        """Ajoute automatiquement le score d'une partie au scoreboard"""
+        bd = DB()
+        score = self.calculate_score(game_id)
+        info = bd.get_game_info(game_id)
+        cocktail_name = info['nomCocktail'] if info else "Cocktail inconnu"
+
+        bd.create_score(
+            score_id=str(uuid4()),
+            score=score,
+            username=pseudo,
+            cocktail=cocktail_name
+        )
+
+    def get_scoreboard(self) -> list[dict]:
+        db = DB()
+        return db.get_scoreboard()
+
     def start(self, game_id) -> bool:
         # BD
         bd = DB()

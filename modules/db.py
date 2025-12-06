@@ -44,6 +44,16 @@ class DB:
         """)
         db.commit()
 
+    def get_scoreboard(self, limit: int = 10) -> list[dict]:
+        """Récupère le top scores, par défaut les 10 meilleurs"""
+        cursor = get_db().cursor()
+        cursor.execute(
+            "SELECT * FROM scoreboard ORDER BY score DESC, created ASC LIMIT ?",
+            (limit,)
+        )
+        rows = cursor.fetchall()
+        return [dict(row) for row in rows]
+
     def create_score(self, score_id: str, score: int, username: str, cocktail: str):
         cursor = get_db().cursor()
         cursor.execute(

@@ -1,4 +1,7 @@
 import random
+from datetime import datetime
+from uuid import uuid4
+
 from flask import Flask, jsonify, render_template, request, redirect
 from flask_wtf import FlaskForm
 from wtforms import StringField
@@ -104,9 +107,23 @@ def signup():
 def login():
     return render_template('login.html')
 
+@app.route('/scoreboard/add', methods=['POST'])
+def add_score():
+    pseudo = request.form.get('pseudo')
+    game_id = request.form.get('game_id')
+    if pseudo and game_id:
+        GAME_manager.add_score(game_id, pseudo)
+    return redirect('/scoreboard')
+
 @app.route('/scoreboard', methods=['GET', 'POST'])
-def screboard():
-    return render_template('scoreboard.html')
+def scoreboard():
+    liste_scores = GAME_manager.get_scoreboard()
+    for item in liste_scores:
+        dt = datetime.strptime(item['created'], "%Y-%m-%d %H:%M:%S.%f")
+        item['created'] = dt.strftime("%d/%m/%Y %H:%M")
+
+    return render_template('scoreboard.html', liste=liste_scores)
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
