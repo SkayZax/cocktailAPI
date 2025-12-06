@@ -40,7 +40,8 @@ def game_finished():
         found_ingredients=data['found_ingredients'],
         liste_ingredients=GAME_manager.get_json_ingredients(),
         game_id=game_id,
-        score=score
+        score=score,
+        cocktail_name=data['nomCocktail'],
     )
 
 @app.route('/game/answer', methods=['POST', 'GET'])
