@@ -4,7 +4,7 @@ import json
 from flask import g
 
 # Connexion à la base de données
-DATABASE = 'bdd.sql'
+DATABASE = 'bdd.db'
 def get_db():
     if 'db' not in g:
         g.db = sqlite3.connect(DATABASE)
@@ -28,10 +28,48 @@ class DB:
                 nomCocktail TEXT NOT NULL,
                 listeIngredients TEXT NOT NULL,
                 created TIMESTAMP NOT NULL,
-                started TIMESTAMP DEFAULT 0
+                started TIMESTAMP DEFAULT 0,
+                tentatives INT DEFAULT 0,
+                reponses TEXT DEFAULT '[]'
             )
         """)
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS scoreboard(
+            id TEXT PRIMARY KEY,
+            score INT NOT NULL,
+            username TEXT NOT NULL,
+            cocktail TEXT NOT NULL,
+            created TIMESTAMP NOT NULL
+        )
+        """)
         db.commit()
+
+    def create_score(self, score_id: str, score: int, username: str, cocktail: str):
+        cursor = get_db().cursor()
+        cursor.execute(
+            "INSERT INTO scoreboard (id, score, username, cocktail, created) VALUES (?, ?, ?, ?, ?)",
+            (score_id, score, username, cocktail, datetime.now())
+        )
+        get_db().commit()
+
+    def increment_tentatives(self, game_id: str):
+        cursor = get_db().cursor()
+        cursor.execute(
+            "UPDATE game SET tentatives = tentatives + 1 WHERE id = ?",
+            (game_id,)
+        )
+        get_db().commit()
+
+    def is_finished(self, game_id: str) -> bool:
+        ingredients = set(self.get_game_ingredients(game_id))
+        found = set(self.get_found_ingredients(game_id))
+        return ingredients <= found
+
+    def get_tentatives(self, game_id: str) -> int:
+        cursor = get_db().cursor()
+        cursor.execute("SELECT tentatives FROM game WHERE id = ?", (game_id,))
+        row = cursor.fetchone()
+        return row["tentatives"] if row else 0
 
     def if_game_id_exist(self, game_id: str) -> bool:
         cursor = get_db().cursor()
@@ -55,21 +93,27 @@ class DB:
             return None
         return json.loads(row["listeIngredients"])
 
+    def get_found_ingredients(self, game_id: str) -> list:
+        cursor = get_db().cursor()
+        cursor.execute("SELECT reponses FROM game WHERE id = ?", (game_id,))
+        row = cursor.fetchone()
+        return json.loads(row["reponses"]) if row else []
+
+    def add_found_ingredient(self, game_id: str, ingredient: str):
+        reponses = self.get_found_ingredients(game_id)
+        if ingredient not in reponses:
+            reponses.append(ingredient)
+            cursor = get_db().cursor()
+            cursor.execute("UPDATE game SET reponses = ? WHERE id = ?", (json.dumps(reponses), game_id))
+            get_db().commit()
+
     def get_game_info(self, game_id: str) -> dict | None:
         cursor = get_db().cursor()
-        cursor.execute(
-            "SELECT id, idDrink, imageUrl, created, started FROM game WHERE id = ?",
-            (game_id,)
-        )
-        result = cursor.fetchone()
-        if result is None:
-            return None
-        return {
-            "id": result["id"],
-            "imageUrl": result["imageUrl"],
-            "created": result["created"],
-            "started": result["started"]
-        }
+        cursor.execute("SELECT * FROM game WHERE id = ?", (game_id,))
+        row = cursor.fetchone()
+        if row:
+            return dict(row)
+        return None
 
     def create_game(self, game_id: str, id_drink: int, image_url: str, nom_cocktail: str, liste_ingredients: list):
         cursor = get_db().cursor()

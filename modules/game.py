@@ -16,21 +16,46 @@ class Game:
     def get_json_ingredients(self):
         return jsonify(self.json_ingredients)
 
-    def answer(self, game_id, ingredient_name) -> bool | Any:
-        # BD
+    def answer(self, game_id: str, ingredient_name: str) -> bool:
+        """Vérifie une réponse et met à jour tentatives et ingrédients trouvés"""
+        if not ingredient_name:
+            return False
+
         bd = DB()
-        if ingredient_name:
-            return ingredient_name in bd.get_game_ingredients(game_id)
+        bd.increment_tentatives(game_id)
+
+        if ingredient_name in bd.get_game_ingredients(game_id):
+            bd.add_found_ingredient(game_id, ingredient_name)
+            return True
         return False
 
-    def info(self, game_id) -> dict | None:
-        # BD
+    def calculate_score(self, game_id: str) -> int:
+        """Calcule le score final"""
         bd = DB()
-        """Récupère les informations sur la partie en cours"""
-        if bd.if_game_id_exist(game_id):
-            info = bd.get_game_info(game_id)
-            if info['started']!=0:
-                return info
+        ingredients = bd.get_game_ingredients(game_id)
+        tentatives = bd.get_tentatives(game_id)
+        if tentatives == 0:
+            return 0
+        found = len(bd.get_found_ingredients(game_id))
+        score = int(found / tentatives * 100)
+        return score
+
+    def is_finished(self, game_id: str) -> bool:
+        """Retourne True si tous les ingrédients ont été trouvés"""
+        bd = DB()
+        ingredients = set(bd.get_game_ingredients(game_id))
+        found = set(bd.get_found_ingredients(game_id))
+        return ingredients <= found
+
+    def info(self, game_id: str) -> dict | None:
+        """Récupère les informations sur la partie"""
+        bd = DB()
+        info = bd.get_game_info(game_id)
+        if info and info['started'] != 0:
+            # Ajouter tentatives et réponses trouvées
+            info['tentatives'] = bd.get_tentatives(game_id)
+            info['found_ingredients'] = bd.get_found_ingredients(game_id)
+            return info
         return None
 
     def start(self, game_id) -> bool:

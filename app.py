@@ -33,7 +33,14 @@ def game_answer():
         name_ing = request.form['ingredient_name']
         game_id = request.form['game_id']
         if name_ing is not None and game_id is not None:
-            return jsonify(GAME_manager.answer(game_id=game_id, ingredient_name=name_ing))
+            correct = GAME_manager.answer(game_id=game_id, ingredient_name=name_ing)
+            finished = GAME_manager.is_finished(game_id)
+            score = GAME_manager.calculate_score(game_id) if finished else None
+            return jsonify({
+                "correct": correct,
+                "finished": finished,
+                "score": score
+            })
         else:
             return jsonify({'error': 'ingredient_name required'})
     else:
@@ -45,8 +52,12 @@ def game_create():
     GAME_manager.start(game_id)
     data = GAME_manager.info(game_id)
 
-    image_url = data['imageUrl']
-    return render_template('game.html', image_url=image_url)
+    return render_template(
+        'game.html',
+        image_url=data['imageUrl'],
+        tentatives=data['tentatives'],
+        found_ingredients=data['found_ingredients']
+    )
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
