@@ -51,9 +51,13 @@ class Game:
     def is_finished(self, game_id: str) -> bool:
         """Retourne True si tous les ingrédients ont été trouvés, sans se soucier de la casse ou des espaces"""
         db = DB()
-        ingredients = db.get_found_ingredients(game_id)
+        ingredients = db.get_game_ingredients(game_id)
+        ingrediens_final = []
         reponses = db.get_found_ingredients(game_id)
-        return len(reponses)==len(ingredients)
+        for ingredient_name in ingredients:
+            if ingredient_name!=None:
+                ingrediens_final = ingredient_name
+        return len(reponses)==len(ingrediens_final)
 
     def info(self, game_id: str) -> dict | None:
         """Récupère les informations sur la partie"""
