@@ -44,8 +44,7 @@ class Game:
 
         score = bonnes * nb_point_bonne + mauvaises * nb_point_fausse
 
-        # Limiter le score entre 0 et 100
-        score = max(0, min(score, 100))
+        score = max(score, 0)
 
         return score
 
