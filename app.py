@@ -79,7 +79,7 @@ def game_answer():
 
                 print(data)
 
-                if finished and correct:
+                if finished:
                     return redirect('/game/finished?game_id={}'.format(game_id))
 
                 return render_template(

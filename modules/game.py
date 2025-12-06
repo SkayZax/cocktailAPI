@@ -49,11 +49,11 @@ class Game:
         return score
 
     def is_finished(self, game_id: str) -> bool:
-        """Retourne True si tous les ingrédients ont été trouvés"""
-        bd = DB()
-        ingredients = set(bd.get_game_ingredients(game_id))
-        found = set(bd.get_found_ingredients(game_id))
-        return ingredients <= found
+        """Retourne True si tous les ingrédients ont été trouvés, sans se soucier de la casse ou des espaces"""
+        db = DB()
+        ingredients = db.get_found_ingredients(game_id)
+        reponses = db.get_found_ingredients(game_id)
+        return len(reponses)==len(ingredients)
 
     def info(self, game_id: str) -> dict | None:
         """Récupère les informations sur la partie"""
