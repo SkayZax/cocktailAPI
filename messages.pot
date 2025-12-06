@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-04 16:07+0100\n"
+"POT-Creation-Date: 2025-12-06 17:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,23 +21,47 @@ msgstr ""
 msgid "Code Postal"
 msgstr ""
 
-#: templates/login.html:8
-msgid "Connexion - Cocktail Quiz"
+#: templates/lobby.html:6
+msgid "Cocktail Quiz - Lobby"
 msgstr ""
 
-#: templates/login.html:56 templates/quiz.html:45 templates/scoreboard.html:56
-#: templates/signup.html:54
+#: templates/lobby.html:50 templates/login.html:56 templates/quiz.html:45
+#: templates/scoreboard.html:56 templates/signup.html:54
 msgid "COCKTAIL QUIZ"
 msgstr ""
 
-#: templates/login.html:61 templates/quiz.html:52 templates/scoreboard.html:62
-#: templates/signup.html:59
+#: templates/lobby.html:56 templates/login.html:61 templates/quiz.html:52
+#: templates/scoreboard.html:62 templates/signup.html:59
 msgid "Passer en Français"
 msgstr ""
 
-#: templates/login.html:64 templates/quiz.html:55 templates/scoreboard.html:65
-#: templates/signup.html:62
+#: templates/lobby.html:59 templates/login.html:64 templates/quiz.html:55
+#: templates/scoreboard.html:65 templates/signup.html:62
 msgid "Switch to English"
+msgstr ""
+
+#: templates/lobby.html:68 templates/scoreboard.html:74
+msgid "Mon Compte"
+msgstr ""
+
+#: templates/lobby.html:76
+msgid "Lobby de Partie"
+msgstr ""
+
+#: templates/lobby.html:77
+msgid "Prêt à commencer le quiz ?"
+msgstr ""
+
+#: templates/lobby.html:79
+msgid "ID de la partie :"
+msgstr ""
+
+#: templates/lobby.html:81
+msgid "Lancer la partie"
+msgstr ""
+
+#: templates/login.html:8
+msgid "Connexion - Cocktail Quiz"
 msgstr ""
 
 #: templates/login.html:77
@@ -127,10 +151,6 @@ msgstr ""
 
 #: templates/scoreboard.html:8
 msgid "Cocktail Quiz - Tableau des Scores"
-msgstr ""
-
-#: templates/scoreboard.html:74
-msgid "Mon Compte"
 msgstr ""
 
 #: templates/scoreboard.html:82

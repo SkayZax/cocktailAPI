@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-04 16:07+0100\n"
-"PO-Revision-Date: 2025-12-04 16:10+0100\n"
+"POT-Creation-Date: 2025-12-06 17:36+0100\n"
+"PO-Revision-Date: 2025-12-06 17:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
 "Language-Team: en <LL@li.org>\n"
@@ -22,24 +22,48 @@ msgstr ""
 msgid "Code Postal"
 msgstr "Postal Code"
 
-#: templates/login.html:8
-msgid "Connexion - Cocktail Quiz"
-msgstr "Login - Cocktail Quiz"
+#: templates/lobby.html:6
+msgid "Cocktail Quiz - Lobby"
+msgstr "Cocktail Quiz - Lobby"
 
-#: templates/login.html:56 templates/quiz.html:45 templates/scoreboard.html:56
-#: templates/signup.html:54
+#: templates/lobby.html:50 templates/login.html:56 templates/quiz.html:45
+#: templates/scoreboard.html:56 templates/signup.html:54
 msgid "COCKTAIL QUIZ"
 msgstr "COCKTAIL QUIZ"
 
-#: templates/login.html:61 templates/quiz.html:52 templates/scoreboard.html:62
-#: templates/signup.html:59
+#: templates/lobby.html:56 templates/login.html:61 templates/quiz.html:52
+#: templates/scoreboard.html:62 templates/signup.html:59
 msgid "Passer en Français"
 msgstr "Switch to French"
 
-#: templates/login.html:64 templates/quiz.html:55 templates/scoreboard.html:65
-#: templates/signup.html:62
+#: templates/lobby.html:59 templates/login.html:64 templates/quiz.html:55
+#: templates/scoreboard.html:65 templates/signup.html:62
 msgid "Switch to English"
 msgstr "Switch to English"
+
+#: templates/lobby.html:68 templates/scoreboard.html:74
+msgid "Mon Compte"
+msgstr "My Account"
+
+#: templates/lobby.html:76
+msgid "Lobby de Partie"
+msgstr "Game Lobby"
+
+#: templates/lobby.html:77
+msgid "Prêt à commencer le quiz ?"
+msgstr "Ready to start the quiz?"
+
+#: templates/lobby.html:79
+msgid "ID de la partie :"
+msgstr "Game ID:"
+
+#: templates/lobby.html:81
+msgid "Lancer la partie"
+msgstr "Start Game"
+
+#: templates/login.html:8
+msgid "Connexion - Cocktail Quiz"
+msgstr "Login - Cocktail Quiz"
 
 #: templates/login.html:77
 msgid "Connectez-vous pour sauvegarder vos scores"
@@ -129,10 +153,6 @@ msgstr "View Scoreboard"
 #: templates/scoreboard.html:8
 msgid "Cocktail Quiz - Tableau des Scores"
 msgstr "Cocktail Quiz - Scoreboard"
-
-#: templates/scoreboard.html:74
-msgid "Mon Compte"
-msgstr "My Account"
 
 #: templates/scoreboard.html:82
 msgid "Tableau des Meilleurs Scores"
@@ -684,3 +704,4 @@ msgstr ""
 #: venv/Lib/site-packages/wtforms/fields/numeric.py:197
 msgid "Not a valid float value."
 msgstr ""
+
