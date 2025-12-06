@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocktail Quiz</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <style>
+        :root {
+            --bg: #282828;
+            --bg1: #3c3836;
+            --bg2: #504945;
+            --fg: #ebdbb2;
+            --red: #fb4934;
+            --green: #b8bb26;
+            --yellow: #fabd2f;
+            --blue: #83a598;
+            --purple: #d3869b;
+            --aqua: #8ec07c;
+            --orange: #fe8019;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%);
+            color: var(--fg);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Header simple */
+        .header {
+            background-color: var(--bg1);
+            border-bottom: 2px solid var(--bg2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--fg);
+        }
+
+        .main-content {
+            padding: 2rem 1rem;
+        }
+
+        .box {
+            background-color: var(--bg1);
+            border: 2px solid var(--bg2);
+            color: var(--fg);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+        }
+
+        .title, .subtitle {
+            color: var(--fg) !important;
+        }
+
+        .title.is-2 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+        }
+
+        .button {
+            transition: all 0.2s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .button.is-primary {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%);
+            border: none;
+        }
+
+        .button.is-primary:hover {
+            background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
+        }
+
+        .button.is-link {
+            background: transparent;
+            border: 2px solid var(--aqua);
+            color: var(--aqua);
+        }
+
+        .button.is-link:hover {
+            background-color: var(--aqua);
+            color: var(--bg);
+        }
+
+         .search-container {
+            position: relative;
+        }
+        #results-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            max-height: 300px;
+            overflow-y: auto;
+            background-color: var(--bg1);
+            border: 1px solid var(--bg2);
+            border-radius: 0 0 4px 4px;
+            display: none; /* Caché par défaut */
+        }
+
+        .result-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--bg2);
+            color: var(--fg);
+        }
+
+        .result-item:hover {
+            background-color: var(--bg2);
+            color: var(--aqua);
+        }
+
+    </style>
+
+</head>
+<body>
+    <!-- Header avec bouton Sign Up -->
+    <div class="header">
+        <div class="header-title">
+             <a onclick="window.location.href='/'" class="header-title-link">🍹 COCKTAIL QUIZ</a>
+        </div>        <button class="button is-link" onclick="window.location.href='/login'">
+            Connexion / Inscription
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+    <div class="container">
+
+        <!-- Info Game -->
+        <div class="columns is-multiline mt-5">
+            <div class="column is-half">
+                <div class="box" style="border-left: 5px solid var(--aqua);">
+                    <h3 class="subtitle">Ingrédients déjà trouvés :</h3>
+                    {% if found_ingredients %}
+                        <ul>
+                            {% for ing in found_ingredients %}
+                                <li>🍹 {{ ing }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>Aucun ingrédient trouvé pour l'instant.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="column is-one-quarter">
+                <div class="box" style="border-left: 5px solid var(--yellow); text-align:center;">
+                    <h3 class="subtitle">Tentatives</h3>
+                    <p style="font-size:1.5rem; font-weight:bold;">{{ tentatives }}</p>
+                </div>
+            </div>
+
+            <div class="column is-one-quarter">
+                <div class="box" style="border-left: 5px solid {% if correct %}var(--green){% else %}var(--red){% endif %}; text-align:center;">
+                    <h3 class="subtitle">Réponse</h3>
+                    <p style="font-size:1.2rem; font-weight:bold;">
+                        {% if correct %}
+                            Bonne réponse ✅
+                        {% else %}
+                            Mauvaise réponse ❌
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="column is-half">
+                <div class="box" style="border-left: 5px solid var(--blue); text-align:center;">
+                    <h3 class="subtitle">Score</h3>
+                    <p style="font-size:1.5rem; font-weight:bold;">{{ score }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="columns is-vcentered">
+            <div class="column is-half">
+                <div id="image_cocktail">
+                     <img src="{{ image_url }}" alt="Cocktail">
+                </div>
+            </div>
+
+            <div class="column is-half">
+                <div class="mt-5">
+
+                    <div id="search-container" style="position: relative;">
+
+                        <form action="/game/answer" method="POST">
+
+                            <input type="hidden" name="game_id" value="{{ game_id }}">
+
+                            <div class="field has-addons">
+                                <div class="control has-icons-left is-expanded">
+                                    <input
+                                        class="input is-medium"
+                                        type="text"
+                                        id="search"
+                                        name="ingredient_name"  autocomplete="off"
+                                        autocapitalize="off"
+                                        placeholder="Rechercher un ingrédient..."
+                                    />
+                                    <span class="icon is-small is-left">
+                                        🔍
+                                    </span>
+                                </div>
+
+                                <div class="control">
+                                    <button type="submit" class="button is-primary is-medium">
+                                        Guess
+                                    </button>
+                                </div>
+                                <div id="results-list" class="box" style="padding:0;"></div>
+                            </div>
+                        </form>
+                        <div id="feedback-message" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
+        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+    </footer>
+</div>
+    <script>
+        const ingredientsDB = {{ liste_ingredients|tojson|safe }};
+
+        const searchInput = document.getElementById("search");
+        const resultsList = document.getElementById("results-list");
+
+        const ingredientsArray = Object.values(ingredientsDB);
+
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.toLowerCase().trim();
+
+            if (query.length === 0) {
+                resultsList.style.display = "none";
+                resultsList.innerHTML = "";
+                return;
+            }
+
+            // filtrer les ingrédients
+            const matched = ingredientsArray.filter(ing =>
+                ing.toLowerCase().includes(query)
+            ).slice(0, 20); // max 20 résultats
+
+            if (matched.length === 0) {
+                resultsList.style.display = "none";
+                resultsList.innerHTML = "";
+                return;
+            }
+
+            // remplir la liste
+            resultsList.innerHTML = matched
+                .map(m => `<div class="result-item">${m}</div>`)
+                .join("");
+
+            resultsList.style.display = "block";
+        });
+
+        // clique sur un élément = remplir l’input
+        resultsList.addEventListener("click", (e) => {
+            if (e.target.classList.contains("result-item")) {
+                searchInput.value = e.target.textContent;
+                resultsList.style.display = "none";
+            }
+        });
+
+        // fermer si clic ailleurs
+        document.addEventListener("click", (e) => {
+            if (!searchInput.contains(e.target) && !resultsList.contains(e.target)) {
+                resultsList.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

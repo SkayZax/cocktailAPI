@@ -17,6 +17,8 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+.db
+.sql
 
 *.manifest
 *.spec
@@ -41,6 +43,7 @@ instance/
 *.db
 *.sqlite3
 *.sqlite
+*.sql
 .env
 .venv/
 venv/
