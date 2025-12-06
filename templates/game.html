@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ babel.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cocktail Quiz</title>
+    <title>{{ _('Cocktail Quiz') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
@@ -139,9 +138,10 @@
     <!-- Header avec bouton Sign Up -->
     <div class="header">
         <div class="header-title">
-             <a onclick="window.location.href='/'" class="header-title-link">🍹 COCKTAIL QUIZ</a>
-        </div>        <button class="button is-link" onclick="window.location.href='/login'">
-            Connexion / Inscription
+             <a onclick="window.location.href='/'" class="header-title-link">🍹 {{ _('COCKTAIL QUIZ') }}</a>
+        </div>
+        <button class="button is-link" onclick="window.location.href='/login'">
+            {{ _('Connexion / Inscription') }}
         </button>
     </div>
 
@@ -153,7 +153,7 @@
         <div class="columns is-multiline mt-5">
             <div class="column is-half">
                 <div class="box" style="border-left: 5px solid var(--aqua);">
-                    <h3 class="subtitle">Ingrédients déjà trouvés :</h3>
+                    <h3 class="subtitle">{{ _('Ingrédients déjà trouvés :') }}</h3>
                     {% if found_ingredients %}
                         <ul>
                             {% for ing in found_ingredients %}
@@ -161,26 +161,26 @@
                             {% endfor %}
                         </ul>
                     {% else %}
-                        <p>Aucun ingrédient trouvé pour l'instant.</p>
+                        <p>{{ _("Aucun ingrédient trouvé pour l'instant.") }}</p>
                     {% endif %}
                 </div>
             </div>
 
             <div class="column is-one-quarter">
                 <div class="box" style="border-left: 5px solid var(--yellow); text-align:center;">
-                    <h3 class="subtitle">Tentatives</h3>
+                    <h3 class="subtitle">{{ _('Tentatives') }}</h3>
                     <p style="font-size:1.5rem; font-weight:bold;">{{ tentatives }}</p>
                 </div>
             </div>
 
             <div class="column is-one-quarter">
                 <div class="box" style="border-left: 5px solid {% if correct %}var(--green){% else %}var(--red){% endif %}; text-align:center;">
-                    <h3 class="subtitle">Réponse</h3>
+                    <h3 class="subtitle">{{ _('Réponse') }}</h3>
                     <p style="font-size:1.2rem; font-weight:bold;">
                         {% if correct %}
-                            Bonne réponse ✅
+                            {{ _('Bonne réponse ✅') }}
                         {% else %}
-                            Mauvaise réponse ❌
+                            {{ _('Mauvaise réponse ❌') }}
                         {% endif %}
                     </p>
                 </div>
@@ -188,7 +188,7 @@
 
             <div class="column is-half">
                 <div class="box" style="border-left: 5px solid var(--blue); text-align:center;">
-                    <h3 class="subtitle">Score</h3>
+                    <h3 class="subtitle">{{ _('Score') }}</h3>
                     <p style="font-size:1.5rem; font-weight:bold;">{{ score }}</p>
                 </div>
             </div>
@@ -197,7 +197,7 @@
         <div class="columns is-vcentered">
             <div class="column is-half">
                 <div id="image_cocktail">
-                     <img src="{{ image_url }}" alt="Cocktail">
+                     <img src="{{ image_url }}" alt="{{ _('Cocktail') }}">
                 </div>
             </div>
 
@@ -218,7 +218,7 @@
                                         id="search"
                                         name="ingredient_name"  autocomplete="off"
                                         autocapitalize="off"
-                                        placeholder="Rechercher un ingrédient..."
+                                        placeholder="{{ _('Rechercher un ingrédient...') }}"
                                     />
                                     <span class="icon is-small is-left">
                                         🔍
@@ -227,7 +227,7 @@
 
                                 <div class="control">
                                     <button type="submit" class="button is-primary is-medium">
-                                        Guess
+                                        {{ _('Guess') }}
                                     </button>
                                 </div>
                                 <div id="results-list" class="box" style="padding:0;"></div>
@@ -240,7 +240,7 @@
         </div>
     </div>
     <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
-        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+        {{ _('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.') }}
     </footer>
 </div>
     <script>

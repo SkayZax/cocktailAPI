@@ -31,6 +31,82 @@ msgstr "Cocktail Quiz - Lobby"
 msgid "COCKTAIL QUIZ"
 msgstr "COCKTAIL QUIZ"
 
+#: templates/quiz.html:22
+msgid "COCKTAIL QUIZ"
+msgstr "COCKTAIL QUIZ"
+
+#: templates/quiz.html:45
+msgid "Connexion / Inscription"
+msgstr "Login / Register"
+
+#: templates/quiz.html:75
+msgid "Ingrédients déjà trouvés :"
+msgstr "Ingredients already found:"
+
+#: templates/quiz.html:80
+msgid "Aucun ingrédient trouvé pour l'instant."
+msgstr "No ingredients found yet."
+
+#: templates/quiz.html:90
+msgid "Tentatives"
+msgstr "Attempts"
+
+#: templates/finish.html:6
+msgid "Félicitations ! - Cocktail Quiz"
+msgstr "Congratulations! - Cocktail Quiz"
+
+#: templates/finish.html:22
+msgid "Félicitations !"
+msgstr "Congratulations!"
+
+#: templates/finish.html:50
+msgid "Score"
+msgstr "Score"
+
+#: templates/finish.html:52
+msgid "Ingrédients trouvés"
+msgstr "Ingredients found"
+
+#: templates/finish.html:58
+msgid "Votre pseudo"
+msgstr "Your nickname"
+
+#: templates/finish.html:59
+msgid "Entrez votre pseudo"
+msgstr "Enter your nickname"
+
+#: templates/finish.html:65
+msgid "Ajouter au scoreboard"
+msgstr "Add to scoreboard"
+
+#: templates/finish.html:80
+msgid "L’abus d’alcool est dangereux pour la santé, à consommer avec modération."
+msgstr "Excessive alcohol consumption is dangerous for your health, please drink responsibly."
+
+#: templates/quiz.html:100
+msgid "Réponse"
+msgstr "Answer"
+
+#: templates/quiz.html:103
+msgid "Bonne réponse ✅"
+msgstr "Correct ✅"
+
+#: templates/quiz.html:105
+msgid "Mauvaise réponse ❌"
+msgstr "Incorrect ❌"
+
+#: templates/quiz.html:115
+msgid "Score"
+msgstr "Score"
+
+#: templates/quiz.html:150
+msgid "Rechercher un ingrédient..."
+msgstr "Search for an ingredient..."
+
+#: templates/quiz.html:250
+msgid "L’abus d’alcool est dangereux pour la santé, à consommer avec modération."
+msgstr "Excessive alcohol consumption is dangerous for your health. Please drink responsibly."
+
 #: templates/lobby.html:56 templates/login.html:61 templates/quiz.html:52
 #: templates/scoreboard.html:62 templates/signup.html:59
 msgid "Passer en Français"
