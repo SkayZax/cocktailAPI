@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
-        /* CSS INTÉGRÉ (STYLE + THEME JOUR/NUIT + STYLE ++) */
         :root {
             --bg: #282828; --bg1: #3c3836; --bg2: #504945; --fg: #ebdbb2;
             --red: #fb4934; --green: #b8bb26; --yellow: #fabd2f; --blue: #83a598;
@@ -40,7 +39,6 @@
         .button.is-link { background: transparent; border: 2px solid var(--aqua); color: var(--aqua); }
         .button.is-link:hover { background-color: var(--aqua); color: var(--bg); }
 
-        /* Style boutons langue */
         .lang-btn { padding: 0.5rem 0.75rem; font-weight: 700; }
     </style>
 </head>
@@ -52,7 +50,6 @@
 
         <div class="is-flex is-align-items-center">
 
-            <!-- AJOUT : Boutons de Changement de Langue -->
             <a href="{{ url_for('set_language', lang_code='fr') }}" class="button is-link is-small lang-btn mr-2" title="{{ _('Passer en Français') }}">
                 FR
             </a>

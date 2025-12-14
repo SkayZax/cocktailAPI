@@ -155,12 +155,10 @@
         <p><strong style="color: wheat;">Ingrédients :</strong></p>
         <ul id="ingredients-list"></ul>
 
-        <!-- Bouton pour activer pseudo + son -->
         <button id="start-btn" class="button is-primary mt-4">
             {{ _('Choisir un pseudo') }}
         </button>
 
-        <!-- Formulaire arcade (initialement caché) -->
         <form id="pseudo-form" action="/scoreboard/add" method="POST" style="display:none; margin-top:1rem;">
             <label class="label">{{ _('Votre pseudo') }}</label>
             <input type="hidden" name="pseudo" id="pseudo-final">
@@ -189,7 +187,6 @@ const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const letterHeight = 50;
 const visibleOffset = 3;
 
-// Pool audio pour tick
 const tickSoundSrc = "{{ url_for('static', filename='sounds/tick.mp3') }}";
 const tickPool = Array.from({length: 5}, () => {
     const s = new Audio(tickSoundSrc);
@@ -205,7 +202,6 @@ function playTick() {
     tickIndex = (tickIndex + 1) % tickPool.length;
 }
 
-// Colonnes arcade
 const columns = document.querySelectorAll(".arcade-column");
 const pseudoInput = document.getElementById("pseudo-final");
 const form = document.getElementById("pseudo-form");
@@ -215,17 +211,14 @@ function setupColumns() {
     columns.forEach(col => {
         col.dataset.index = 0;
 
-        // padding haut
         for (let i = 0; i < visibleOffset; i++) {
             col.innerHTML += `<div class="arcade-letter"></div>`;
         }
 
-        // lettres
         letters.split("").forEach(l => {
             col.innerHTML += `<div class="arcade-letter">${l}</div>`;
         });
 
-        // padding bas
         for (let i = 0; i < visibleOffset; i++) {
             col.innerHTML += `<div class="arcade-letter"></div>`;
         }
@@ -269,7 +262,6 @@ function updatePseudo() {
     pseudoInput.value = pseudo;
 }
 
-// ingrédients
 const ingredients = {{ found_ingredients | tojson }};
 const list = document.getElementById('ingredients-list');
 ingredients.forEach(i => {
@@ -278,15 +270,12 @@ ingredients.forEach(i => {
     list.appendChild(li);
 });
 
-// Déclenchement après clic sur "Choisir un pseudo"
 startBtn.addEventListener("click", () => {
-    form.style.display = "block";      // Affiche le formulaire
-    startBtn.style.display = "none";   // Masque le bouton
+    form.style.display = "block";
+    startBtn.style.display = "none";
 
-    // Débloque le son
     playTick();
 
-    // Initialise les colonnes
     setupColumns();
 });
 </script>
