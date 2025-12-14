@@ -6,6 +6,7 @@
     <title>{{ _('Félicitations ! - Cocktail Quiz') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+
     <style>
         :root {
             --bg: #282828;
@@ -21,7 +22,6 @@
             background: linear-gradient(135deg, var(--bg) 0%, #1d2021 100%);
             color: var(--fg);
             min-height: 100vh;
-            padding: 0;
         }
 
         .header {
@@ -31,14 +31,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
 
         .header-title {
             font-size: 1.5rem;
             font-weight: 800;
             letter-spacing: 2px;
-            color: var(--fg);
             cursor: pointer;
         }
 
@@ -52,7 +50,6 @@
             font-weight: 800;
             color: var(--yellow);
             margin-bottom: 2rem;
-            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
         }
 
         .score-box {
@@ -61,9 +58,6 @@
             border: 2px solid var(--bg2);
             border-radius: 8px;
             padding: 2rem 3rem;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-            margin-bottom: 2rem;
-            text-align: left;
         }
 
         .cocktail-title {
@@ -71,105 +65,231 @@
             font-weight: 700;
             color: var(--aqua);
             margin-bottom: 1rem;
-            text-align: center;
         }
 
         .cocktail-img {
-            display: block;
-            margin: 0 auto 1.5rem auto;
             max-width: 300px;
             border-radius: 8px;
             border: 2px solid var(--bg2);
+            margin-bottom: 1rem;
+        }
+
+        .arcade-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .arcade-column {
+            width: 60px;
+            height: 160px;
+            overflow: hidden;
+            scrollbar-width: none;
+            border: 2px solid var(--bg2);
+            background: var(--bg);
+        }
+
+        .arcade-column::-webkit-scrollbar {
+            display: none;
+        }
+
+        .arcade-letter {
+            height: 50px;
+            line-height: 50px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--yellow);
+            scroll-snap-align: center;
+            user-select: none;
+        }
+
+        .arcade-center {
+            position: relative;
+        }
+
+        .arcade-center::after {
+            content: "";
+            position: absolute;
+            top: 55px;
+            left: 0;
+            right: 0;
+            height: 50px;
+            border-top: 2px solid var(--aqua);
+            border-bottom: 2px solid var(--aqua);
+            pointer-events: none;
         }
 
         .button.is-primary {
-            background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%);
+            background: linear-gradient(135deg, var(--blue), var(--aqua));
             border: none;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.2s ease;
-        }
-
-        .button.is-primary:hover {
-            background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
-            transform: translateY(-2px);
-        }
-
-        input.input {
-            background-color: var(--bg2);
-            color: var(--fg);
-            border: 2px solid var(--bg1);
-        }
-
-        input.input:focus {
-            border-color: var(--aqua);
-            box-shadow: 0 0 0 0.2rem rgba(142,192,124,0.25);
         }
 
         footer {
-            text-align:center;
-            padding:1.5rem;
-            color:#888;
-            font-size:0.9rem;
+            text-align: center;
             margin-top: 3rem;
+            opacity: 0.7;
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
-    <div class="header">
-        <div class="header-title" onclick="window.location.href='/'">
-            🍹 {{ _('COCKTAIL QUIZ') }}
-        </div>
+<div class="header">
+    <div class="header-title" onclick="window.location.href='/'">
+        🍹 {{ _('COCKTAIL QUIZ') }}
     </div>
+</div>
 
-    <!-- Main Content -->
-    <div class="main-content container">
-        <div class="message-winner">🎉 {{ _('Félicitations !') }} 🎉</div>
+<div class="main-content container">
+    <div class="message-winner">🎉 {{ _('Félicitations !') }} 🎉</div>
 
-        <div class="score-box">
-            <div class="cocktail-title">{{ cocktail_name }}</div>
+    <div class="score-box">
+        <div class="cocktail-title">{{ cocktail_name }}</div>
+        <img src="{{ image_url }}" class="cocktail-img">
 
-            <img src="{{ image_url }}" alt="{{ _('Cocktail') }}" class="cocktail-img">
+        <p><strong style="color: wheat;">{{ _('Score') }} :</strong> {{ score }}</p>
 
-            <p><strong>{{ _('Score') }} :</strong> {{ score }}</p>
+        <br />
 
-            <p><strong>{{ _('Ingrédients trouvés') }} :</strong></p>
-            <ul id="ingredients-list"></ul>
+        <p><strong style="color: wheat;">Ingrédients :</strong></p>
+        <ul id="ingredients-list"></ul>
 
-            <form action="/scoreboard/add" method="POST" class="mt-4">
-                <div class="field">
-                    <label class="label">{{ _('Votre pseudo') }}</label>
-                    <div class="control">
-                        <input class="input" type="text" name="pseudo" placeholder="{{ _('Entrez votre pseudo') }}" required>
-                        <input type="hidden" name="game_id" value="{{ game_id }}">
-                    </div>
-                </div>
-                <div class="field mt-4">
-                    <div class="control">
-                        <button class="button is-primary" type="submit">{{ _('Ajouter au scoreboard') }}</button>
-                    </div>
-                </div>
-            </form>
-        </div>
+        <!-- Bouton pour activer pseudo + son -->
+        <button id="start-btn" class="button is-primary mt-4">
+            {{ _('Choisir un pseudo') }}
+        </button>
 
-        <script>
-            const ingredients = {{ found_ingredients | tojson }};
-            const list = document.getElementById('ingredients-list');
+        <!-- Formulaire arcade (initialement caché) -->
+        <form id="pseudo-form" action="/scoreboard/add" method="POST" style="display:none; margin-top:1rem;">
+            <label class="label">{{ _('Votre pseudo') }}</label>
+            <input type="hidden" name="pseudo" id="pseudo-final">
+            <input type="hidden" name="game_id" value="{{ game_id }}">
 
-            ingredients.forEach(ingredient => {
-                const li = document.createElement('li');
-                li.textContent = ingredient;
-                list.appendChild(li);
-            });
-        </script>
+            <div class="arcade-wrapper arcade-center">
+                <div class="arcade-column" data-col="0"></div>
+                <div class="arcade-column" data-col="1"></div>
+                <div class="arcade-column" data-col="2"></div>
+            </div>
+
+            <p style="opacity:.6;">Molette</p>
+            <button class="button is-primary mt-4" type="submit">
+                {{ _('Ajouter au scoreboard') }}
+            </button>
+        </form>
     </div>
+</div>
 
-    <footer>
-        {{ _('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.') }}
-    </footer>
+<footer>
+    {{ _('L’abus d’alcool est dangereux pour la santé.') }}
+</footer>
+
+<script>
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const letterHeight = 50;
+const visibleOffset = 3;
+
+// Pool audio pour tick
+const tickSoundSrc = "{{ url_for('static', filename='sounds/tick.mp3') }}";
+const tickPool = Array.from({length: 5}, () => {
+    const s = new Audio(tickSoundSrc);
+    s.volume = 0.3;
+    s.preload = "auto";
+    return s;
+});
+let tickIndex = 0;
+
+function playTick() {
+    tickPool[tickIndex].currentTime = 0;
+    tickPool[tickIndex].play().catch(()=>{});
+    tickIndex = (tickIndex + 1) % tickPool.length;
+}
+
+// Colonnes arcade
+const columns = document.querySelectorAll(".arcade-column");
+const pseudoInput = document.getElementById("pseudo-final");
+const form = document.getElementById("pseudo-form");
+const startBtn = document.getElementById("start-btn");
+
+function setupColumns() {
+    columns.forEach(col => {
+        col.dataset.index = 0;
+
+        // padding haut
+        for (let i = 0; i < visibleOffset; i++) {
+            col.innerHTML += `<div class="arcade-letter"></div>`;
+        }
+
+        // lettres
+        letters.split("").forEach(l => {
+            col.innerHTML += `<div class="arcade-letter">${l}</div>`;
+        });
+
+        // padding bas
+        for (let i = 0; i < visibleOffset; i++) {
+            col.innerHTML += `<div class="arcade-letter"></div>`;
+        }
+
+        updateColumn(col);
+
+        // wheel et click
+        col.addEventListener("wheel", e => {
+            e.preventDefault();
+            let idx = parseInt(col.dataset.index);
+            idx += e.deltaY > 0 ? 1 : -1;
+            if (idx < 0) idx = letters.length - 1;
+            if (idx >= letters.length) idx = 0;
+            col.dataset.index = idx;
+            updateColumn(col);
+            updatePseudo();
+            playTick();
+        });
+
+        col.addEventListener("click", () => {
+            let idx = parseInt(col.dataset.index);
+            idx = (idx + 1) % letters.length;
+            col.dataset.index = idx;
+            updateColumn(col);
+            updatePseudo();
+            playTick();
+        });
+    });
+}
+
+function updateColumn(col) {
+    const idx = parseInt(col.dataset.index);
+    col.scrollTop = (idx + visibleOffset - 1) * letterHeight;
+}
+
+function updatePseudo() {
+    let pseudo = "";
+    columns.forEach(col => {
+        pseudo += letters[col.dataset.index];
+    });
+    pseudoInput.value = pseudo;
+}
+
+// ingrédients
+const ingredients = {{ found_ingredients | tojson }};
+const list = document.getElementById('ingredients-list');
+ingredients.forEach(i => {
+    const li = document.createElement('li');
+    li.textContent = i;
+    list.appendChild(li);
+});
+
+// Déclenchement après clic sur "Choisir un pseudo"
+startBtn.addEventListener("click", () => {
+    form.style.display = "block";      // Affiche le formulaire
+    startBtn.style.display = "none";   // Masque le bouton
+
+    // Débloque le son
+    playTick();
+
+    // Initialise les colonnes
+    setupColumns();
+});
+</script>
 
 </body>
 </html>
