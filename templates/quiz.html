@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<!-- L'attribut lang est défini par Flask-Babel via la fonction get_locale() -->
 <html lang="{{ babel.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Le titre est marqué pour la traduction -->
     <title>{{ _('Cocktail Quiz - Accueil') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
-        /* Styles Grayscale Dark/Light Theme */
         :root {
             --bg: #282828; --bg1: #3c3836; --bg2: #504945; --fg: #ebdbb2;
             --red: #fb4934; --green: #b8bb26; --yellow: #fabd2f; --blue: #83a598;
@@ -33,7 +30,6 @@
         .button.is-primary:hover { background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%); }
         .button.is-link { background: transparent; border: 2px solid var(--aqua); color: var(--aqua); }
         .button.is-link:hover { background-color: var(--aqua); color: var(--bg); }
-        /* Style spécifique pour les boutons de langue */
         .lang-btn { padding: 0.5rem 0.75rem; font-weight: 700; }
 
     </style>
@@ -41,14 +37,11 @@
 <body style="opacity: 0;">
     <div class="header">
         <div class="header-title">
-            <!-- Utilisation de url_for pour la navigation -->
             <a href="{{ url_for('index') }}" class="header-title-link">🍹 {{ _('COCKTAIL QUIZ') }}</a>
         </div>
 
         <div class="is-flex is-align-items-center">
 
-            <!-- Boutons de Changement de Langue -->
-            <!-- Ils appellent la route Flask '/set_language/<lang_code>' -->
             <a href="{{ url_for('set_language', lang_code='fr') }}" class="button is-link is-small lang-btn mr-2" title="{{ _('Passer en Français') }}">
                 FR
             </a>
@@ -68,7 +61,7 @@
                 <h2 class="title is-3 mt-4">{{ _('Bienvenue au Cocktail Quiz') }}</h2>
                 <p class="subtitle mb-5">{{ _('Devinez tous les ingrédients du cocktail mystère') }}</p>
                 <div class="content">
-                    <p><strong>{{ _('Règles du jeu :') }}</strong></p>
+                    <p><strong style="color: wheat;">{{ _('Règles du jeu :') }}</strong></p>
                     <p>{{ _("Regardez l'image du cocktail") }}<br>
                     {{ _('Devinez tous ses ingrédients') }}<br>
                     {{ _('Trouvez-les tous pour gagner') }}</p>
@@ -85,12 +78,11 @@
             </div>
         </div>
         <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
-        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
-    </footer>
+            {{ _('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.') }}
+        </footer>
     </div>
 
     <script>
-        // Logique de changement de thème (inchangée)
         const toggleButton = document.getElementById('theme-toggle');
         const body = document.body;
         const themeKey = 'quizTheme';

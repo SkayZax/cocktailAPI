@@ -1,10 +1,8 @@
 <!DOCTYPE html>
-<!-- Injection de la locale actuelle -->
 <html lang="{{ babel.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Titre traduit -->
     <title>{{ _('Cocktail Quiz - Tableau des Scores') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
@@ -44,7 +42,6 @@
         .button.is-primary { background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%); border: none; color: var(--fg); }
         .button.is-link { background: transparent; border: 2px solid var(--aqua); color: var(--aqua); }
 
-        /* Style boutons langue (Ajouté pour la cohérence) */
         .lang-btn { padding: 0.5rem 0.75rem; font-weight: 700; }
     </style>
 </head>
@@ -56,7 +53,6 @@
 
         <div class="is-flex is-align-items-center">
 
-            <!-- AJOUT : Boutons de Changement de Langue -->
             <a href="{{ url_for('set_language', lang_code='fr') }}" class="button is-link is-small lang-btn mr-2" title="{{ _('Passer en Français') }}">
                 FR
             </a>
@@ -131,7 +127,7 @@
         document.addEventListener("DOMContentLoaded", function(event) { body.style.opacity = 1; });
     </script>
     <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
-        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+        {{ _('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.') }}
     </footer>
 </body>
 </html>

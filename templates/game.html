@@ -46,6 +46,10 @@
             color: var(--fg);
         }
 
+        .header a {
+            color: var(--fg);
+        }
+
         .main-content {
             padding: 2rem 1rem;
         }
@@ -102,7 +106,11 @@
             color: var(--bg);
         }
 
-         .search-container {
+        #quiz-content {
+            display: none;
+        }
+
+        .search-container {
             position: relative;
         }
         #results-list {
@@ -116,7 +124,7 @@
             background-color: var(--bg1);
             border: 1px solid var(--bg2);
             border-radius: 0 0 4px 4px;
-            display: none; /* Caché par défaut */
+            display: none;
         }
 
         .result-item {
@@ -130,153 +138,160 @@
             background-color: var(--bg2);
             color: var(--aqua);
         }
-
     </style>
-
 </head>
 <body>
-    <!-- Header avec bouton Sign Up -->
     <div class="header">
         <div class="header-title">
              <a onclick="window.location.href='/'" class="header-title-link">🍹 {{ _('COCKTAIL QUIZ') }}</a>
         </div>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
-    <div class="container">
-
-        <!-- Info Game -->
-        <div class="columns is-multiline mt-5">
-            <div class="column is-half">
-                <div class="box" style="border-left: 5px solid var(--aqua);">
-                    <h3 class="subtitle">{{ _('Ingrédients déjà trouvés :') }}</h3>
-                    {% if found_ingredients %}
-                        <ul>
-                            {% for ing in found_ingredients %}
-                                <li>🍹 {{ ing }}</li>
-                            {% endfor %}
-                        </ul>
-                    {% else %}
-                        <p>{{ _("Aucun ingrédient trouvé pour l'instant.") }}</p>
-                    {% endif %}
-                </div>
-            </div>
-
-            <div class="column is-one-quarter">
-                <div class="box" style="border-left: 5px solid var(--yellow); text-align:center;">
-                    <h3 class="subtitle">{{ _('Tentatives') }}</h3>
-                    <p style="font-size:1.5rem; font-weight:bold;">{{ tentatives }}</p>
-                </div>
-            </div>
-
-            <div class="column is-one-quarter">
-                <div class="box" style="border-left: 5px solid {% if correct %}var(--green){% else %}var(--red){% endif %}; text-align:center;">
-                    <h3 class="subtitle">{{ _('Réponse') }}</h3>
-                    <p style="font-size:1.2rem; font-weight:bold;">
-                        {% if correct %}
-                            {{ _('Bonne réponse ✅') }}
-                        {% else %}
-                            {{ _('Mauvaise réponse ❌') }}
-                        {% endif %}
-                    </p>
-                </div>
-            </div>
-
-            <div class="column is-half">
-                <div class="box" style="border-left: 5px solid var(--blue); text-align:center;">
-                    <h3 class="subtitle">{{ _('Score') }}</h3>
-                    <p style="font-size:1.5rem; font-weight:bold;">{{ score }}</p>
-                </div>
-            </div>
+        <div class="container" id="start-screen" style="text-align:center; margin-top:5rem;">
+            <img src="{{ url_for('static', filename='barman.png') }}" alt="Barman" style="width:auto; height: 300px;" />
+            <h2 style="font-size: 50px">
+                {{ _("Prêt ?") }}
+            </h2>
+            <br />
+            <button id="start-btn" class="button is-primary is-large">
+                {{ _("C'est parti !") }}
+            </button>
         </div>
 
-        <div class="columns is-vcentered">
-            <div class="column is-half">
-                <div id="image_cocktail">
-                     <img src="{{ image_url }}" alt="{{ _('Cocktail') }}">
+        <div class="container" id="quiz-content">
+            <div class="columns is-multiline mt-5">
+                <div class="column is-half">
+                    <div class="box" style="border-left: 5px solid var(--aqua);">
+                        <h3 class="subtitle">{{ _('Ingrédients déjà trouvés :') }}</h3>
+                        {% if found_ingredients %}
+                            <ul>
+                                {% for ing in found_ingredients %}
+                                    <li>🍹 {{ ing }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p>{{ _("Aucun ingrédient trouvé pour l'instant.") }}</p>
+                        {% endif %}
+                    </div>
                 </div>
-            </div>
 
-            <div class="column is-half">
-                <div class="mt-5">
+                <div class="column is-one-quarter">
+                    <div class="box" style="border-left: 5px solid var(--yellow); text-align:center;">
+                        <h3 class="subtitle">{{ _('Tentatives') }}</h3>
+                        <p style="font-size:1.5rem; font-weight:bold;">{{ tentatives }}</p>
+                    </div>
+                </div>
 
-                    <div id="search-container" style="position: relative;">
+                <div class="column is-one-quarter">
+                    <div class="box" style="border-left: 5px solid {% if correct %}var(--green){% else %}var(--red){% endif %}; text-align:center;">
+                        <h3 class="subtitle">{{ _('Réponse') }}</h3>
+                        <p style="font-size:1.2rem; font-weight:bold;">
+                            {% if correct %}
+                                {{ _('Bonne réponse ✅') }}
+                            {% else %}
+                                {{ _('Mauvaise réponse ❌') }}
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
 
-                        <form action="/game/answer" method="POST">
-
-                            <input type="hidden" name="game_id" value="{{ game_id }}">
-
-                            <div class="field has-addons">
-                                <div class="control has-icons-left is-expanded">
-                                    <input
-                                        class="input is-medium"
-                                        type="text"
-                                        id="search"
-                                        name="ingredient_name"  autocomplete="off"
-                                        autocapitalize="off"
-                                        placeholder="{{ _('Rechercher un ingrédient...') }}"
-                                    />
-                                    <span class="icon is-small is-left">
-                                        🔍
-                                    </span>
-                                </div>
-
-                                <div class="control">
-                                    <button type="submit" class="button is-primary is-medium">
-                                        {{ _('Guess') }}
-                                    </button>
-                                </div>
-                                <div id="results-list" class="box" style="padding:0;"></div>
-                            </div>
-                        </form>
-                        <div id="feedback-message" style="display:none;"></div>
+                <div class="column is-half">
+                    <div class="box" style="border-left: 5px solid var(--blue); text-align:center;">
+                        <h3 class="subtitle">{{ _('Score') }}</h3>
+                        <p style="font-size:1.5rem; font-weight:bold;">{{ score }}</p>
                     </div>
                 </div>
             </div>
+
+            <div class="columns is-vcentered">
+                <div class="column is-half">
+                    <div id="image_cocktail">
+                         <img src="{{ image_url }}" alt="{{ _('Cocktail') }}">
+                    </div>
+                </div>
+
+                <div class="column is-half">
+                    <div class="mt-5">
+                        <div id="search-container" style="position: relative;">
+                            <form action="/game/answer" method="POST">
+                                <input type="hidden" name="game_id" value="{{ game_id }}">
+                                <div class="field has-addons">
+                                    <div class="control has-icons-left is-expanded">
+                                        <input
+                                            class="input is-medium"
+                                            type="text"
+                                            id="search"
+                                            name="ingredient_name"  autocomplete="off"
+                                            autocapitalize="off"
+                                            placeholder="{{ _('Rechercher un ingrédient...') }}"
+                                        />
+                                        <span class="icon is-small is-left">
+                                            🔍
+                                        </span>
+                                    </div>
+
+                                    <div class="control">
+                                        <button type="submit" class="button is-primary is-medium">
+                                            {{ _('Guess') }}
+                                        </button>
+                                    </div>
+                                    <div id="results-list" class="box" style="padding:0;"></div>
+                                </div>
+                            </form>
+                            <div id="feedback-message" style="display:none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
+                {{ _('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.') }}
+            </footer>
         </div>
     </div>
-    <footer style="text-align:center; padding:1.5rem; color:#888; font-size:0.9rem;">
-        {{ _('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.') }}
-    </footer>
-</div>
-    <script>
-        const ingredientsDB = {{ liste_ingredients|tojson|safe }};
 
+    <audio id="lobby-audio" src="{{ url_for('static', filename='sounds/lobby.mp3') }}" preload="auto"></audio>
+
+    <script>
+        const startBtn = document.getElementById("start-btn");
+        const startScreen = document.getElementById("start-screen");
+        const quizContent = document.getElementById("quiz-content");
+        const audio = document.getElementById("lobby-audio");
+
+        startBtn.addEventListener("click", () => {
+            startScreen.style.display = "none";
+            quizContent.style.display = "block";
+            audio.volume = 0.1;
+            audio.play().catch(err => console.log("Audio play failed:", err));
+        });
+
+        const ingredientsDB = {{ liste_ingredients|tojson|safe }};
         const searchInput = document.getElementById("search");
         const resultsList = document.getElementById("results-list");
-
         const ingredientsArray = Object.values(ingredientsDB);
 
         searchInput.addEventListener("input", () => {
             const query = searchInput.value.toLowerCase().trim();
-
             if (query.length === 0) {
                 resultsList.style.display = "none";
                 resultsList.innerHTML = "";
                 return;
             }
-
-            // filtrer les ingrédients
             const matched = ingredientsArray.filter(ing =>
                 ing.toLowerCase().includes(query)
-            ).slice(0, 20); // max 20 résultats
-
+            ).slice(0, 20);
             if (matched.length === 0) {
                 resultsList.style.display = "none";
                 resultsList.innerHTML = "";
                 return;
             }
-
-            // remplir la liste
             resultsList.innerHTML = matched
                 .map(m => `<div class="result-item">${m}</div>`)
                 .join("");
-
             resultsList.style.display = "block";
         });
 
-        // clique sur un élément = remplir l’input
         resultsList.addEventListener("click", (e) => {
             if (e.target.classList.contains("result-item")) {
                 searchInput.value = e.target.textContent;
@@ -284,7 +299,6 @@
             }
         });
 
-        // fermer si clic ailleurs
         document.addEventListener("click", (e) => {
             if (!searchInput.contains(e.target) && !resultsList.contains(e.target)) {
                 resultsList.style.display = "none";
