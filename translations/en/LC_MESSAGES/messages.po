@@ -43,6 +43,12 @@ msgstr "Login / Register"
 msgid "Ingrédients déjà trouvés :"
 msgstr "Ingredients already found:"
 
+msgid "Prêt ?"
+msgstr "Ready ?"
+
+msgid "C'est parti !"
+msgstr "Let's go !"
+
 #: templates/quiz.html:80
 msgid "Aucun ingrédient trouvé pour l'instant."
 msgstr "No ingredients found yet."
